@@ -1,0 +1,2938 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇵🇾 TERERÉ.READ — Paraguayan Spanish Adaptive Reader</title>
+  <style>
+    /* ==========================================================================
+       TERERÉ.READ v2 — levels.io Indie-Hacker Design System
+       Zero external CSS dependencies. Crisp borders, high contrast, zero clutter.
+       ========================================================================== */
+    :root {
+      --bg: #f7f7f7;
+      --surface: #ffffff;
+      --surface-2: #f1f1f1;
+      --text: #111111;
+      --text-muted: #555555;
+      --border: #e0e0e0;
+      --border-strong: #111111;
+      --accent: #ff4742;
+      --accent-hover: #e63934;
+      --highlight: #ffe95c;
+      --highlight-text: #111111;
+      --sentence-bg: rgba(255, 233, 92, 0.22);
+      --pill-bg: #111111;
+      --pill-text: #ffffff;
+      --amber-line: #f59e0b;
+      --green-line: #16a34a;
+      --badge-voseo-bg: #e0f2fe;
+      --badge-voseo-text: #0369a1;
+      --badge-jopara-bg: #dcfce7;
+      --badge-jopara-text: #15803d;
+      --badge-slang-bg: #fef3c7;
+      --badge-slang-text: #b45309;
+      --shadow: 0 2px 0 #111111;
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+      --radius: 10px;
+      --radius-pill: 999px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-reader: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --reader-size: 20px;
+    }
+
+    body.theme-sepia {
+      --bg: #f4ecd8;
+      --surface: #fbf6e9;
+      --surface-2: #ede2c8;
+      --text: #2b2218;
+      --text-muted: #6b5b47;
+      --border: #d9ccb0;
+      --border-strong: #2b2218;
+      --sentence-bg: rgba(255, 224, 102, 0.35);
+      --shadow: 0 2px 0 #2b2218;
+    }
+
+    body.theme-dark {
+      --bg: #111111;
+      --surface: #1a1a1a;
+      --surface-2: #262626;
+      --text: #f3f3f3;
+      --text-muted: #a3a3a3;
+      --border: #333333;
+      --border-strong: #f3f3f3;
+      --sentence-bg: rgba(255, 233, 92, 0.14);
+      --pill-bg: #f3f3f3;
+      --pill-text: #111111;
+      --badge-voseo-bg: #0c4a6e;
+      --badge-voseo-text: #bae6fd;
+      --badge-jopara-bg: #14532d;
+      --badge-jopara-text: #bbf7d0;
+      --badge-slang-bg: #78350f;
+      --badge-slang-text: #fde68a;
+      --shadow: 0 2px 0 #000000;
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+
+    /* ---------- Top Navigation Bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .mono-badge {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      transition: transform 0.08s ease, background 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-dark {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-icon { padding: 6px 10px; font-size: 13px; }
+
+    /* ---------- Main Reader Shell ---------- */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 16px 140px;
+    }
+
+    /* Level Switcher Strip */
+    .level-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .level-segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .level-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .level-btn:hover { color: var(--text); }
+    .level-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Book Card */
+    .book-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .book-header {
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .book-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .book-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .book-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .book-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Prose & Dialogues */
+    .prose {
+      font-family: var(--font-reader);
+      font-size: var(--reader-size);
+      line-height: 1.85;
+    }
+
+    .sentence-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      margin: 0 -10px 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .sentence-block.active-sentence {
+      background: var(--sentence-bg);
+    }
+
+    .sentence-play-btn {
+      flex-shrink: 0;
+      margin-top: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .sentence-play-btn:hover,
+    .sentence-block.active-sentence .sentence-play-btn {
+      border-color: var(--border-strong);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .sentence-body { flex: 1; }
+
+    .speaker-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 7px;
+      vertical-align: 2px;
+      color: var(--text);
+    }
+
+    .inline-translation {
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    body.show-inline-trans .inline-translation { display: block; }
+
+    .word-token {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      transition: background 0.08s ease;
+    }
+
+    .word-token:hover { background: rgba(255, 71, 66, 0.14); }
+
+    body.show-underlines .word-token.word-saved {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--amber-line);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    body.show-underlines .word-token.word-known {
+      text-decoration: underline;
+      text-decoration-style: solid;
+      text-decoration-color: rgba(22, 163, 74, 0.35);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .word-token.active-word {
+      background: var(--highlight) !important;
+      color: var(--highlight-text) !important;
+      box-shadow: 0 0 0 2px var(--highlight);
+    }
+
+    .word-token.selected-word {
+      background: rgba(255, 71, 66, 0.2);
+      outline: 1.5px solid var(--accent);
+    }
+
+    /* ---------- End-of-Text Comprehension Check ---------- */
+    .comp-card {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .comp-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .comp-header:hover { background: var(--surface-2); }
+
+    .comp-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .comp-body.open { display: block; }
+
+    .quiz-q {
+      margin-top: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .quiz-q:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .quiz-q-title { font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover { border-color: var(--border-strong); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .quiz-explain {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* ---------- Floating Word Translation Bubble ---------- */
+    .word-bubble {
+      position: fixed;
+      z-index: 120;
+      width: 320px;
+      max-width: calc(100vw - 20px);
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      animation: popIn 0.1s ease-out;
+    }
+
+    .word-bubble.visible { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .bubble-arrow {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--surface);
+      border-left: 2px solid var(--border-strong);
+      border-top: 2px solid var(--border-strong);
+    }
+
+    .word-bubble.pos-above .bubble-arrow { bottom: -8px; transform: rotate(225deg); }
+    .word-bubble.pos-below .bubble-arrow { top: -8px; transform: rotate(45deg); }
+
+    .bubble-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bubble-word { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .bubble-trans { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 3px; }
+    .bubble-base { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .py-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .py-badge.voseo { background: var(--badge-voseo-bg); color: var(--badge-voseo-text); }
+    .py-badge.jopara { background: var(--badge-jopara-bg); color: var(--badge-jopara-text); }
+    .py-badge.slang { background: var(--badge-slang-bg); color: var(--badge-slang-text); }
+
+    .bubble-note { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.4; }
+
+    .bubble-extra-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: none;
+    }
+    .bubble-extra-box.show { display: block; }
+
+    .bubble-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- Sticky Bottom Audio Bar ---------- */
+    .audio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 2px solid var(--border-strong);
+      padding: 10px 16px;
+    }
+
+    .audio-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .audio-progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .audio-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .play-main-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      min-width: 96px;
+    }
+
+    .audio-pill-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .audio-pill-btn.active {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: var(--border-strong);
+    }
+
+    .audio-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- Modals & Popovers ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill-tab {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: var(--border-strong);
+    }
+
+    /* Library Grid inside Modal */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .story-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .story-card:hover, .story-card.active-story {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .story-card.active-story { box-shadow: var(--shadow); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 14px;
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .cheat-table th, .cheat-table td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+    .cheat-table th { background: var(--surface-2); font-weight: 800; }
+
+    /* SRS Flashcards & Cloze */
+    .srs-card {
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .vocab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .setting-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 300;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 640px) {
+      .book-card { padding: 18px 14px; }
+      .book-title { font-size: 21px; }
+      .audio-status-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+    }
+  </style>
+</head>
+<body class="show-underlines">
+
+  <!-- ==================== MINIMALIST TOP BAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="openModal('modal-library')">
+        <span class="brand-title">🇵🇾 TERERÉ.READ</span>
+        <span class="mono-badge" title="Daily streak">🔥 <span id="stat-streak">1</span>d</span>
+        <span class="mono-badge" title="Known & saved words">⚡ <span id="stat-words">0</span></span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-dark btn-sm" onclick="openModal('modal-library')">📚 Library (8)</button>
+        <button class="btn btn-sm" onclick="openModal('modal-vocab')">🧠 Vocab</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modal-create')">✨ Create</button>
+        <button class="btn btn-icon btn-sm" onclick="openModal('modal-cheatsheet')" title="Paraguayan Cheat Sheet">🧉</button>
+        <button class="btn btn-icon btn-sm" onclick="openModal('modal-settings')" title="Display & Audio Settings">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DISTRACTION-FREE READER ==================== -->
+  <main class="container">
+    <div class="level-bar">
+      <div class="level-segmented" id="level-segmented" role="group" aria-label="Competence Level">
+        <button class="level-btn" data-level="A1" onclick="setLevel('A1')">A1</button>
+        <button class="level-btn" data-level="A2" onclick="setLevel('A2')">A2</button>
+        <button class="level-btn" data-level="B1" onclick="setLevel('B1')">B1</button>
+        <button class="level-btn" data-level="B2" onclick="setLevel('B2')">B2</button>
+        <button class="level-btn" data-level="C1" onclick="setLevel('C1')">C1</button>
+        <button class="level-btn" data-level="C2" onclick="setLevel('C2')">C2</button>
+        <button class="level-btn" data-level="Native" onclick="setLevel('Native')">🇵🇾 Native</button>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn btn-sm" id="btn-toggle-trans" onclick="toggleInlineTrans()" title="Shortcut: T">🌐 EN: Off</button>
+      </div>
+    </div>
+
+    <article class="book-card">
+      <div class="book-header">
+        <div class="book-meta-row">
+          <span class="book-kicker" id="reader-kicker">STORY • A2 PARAGUAYAN SPANISH</span>
+          <span class="mono-badge" id="reader-type-badge">📖 Story</span>
+        </div>
+        <h1 class="book-title" id="reader-title">Loading...</h1>
+        <p class="book-desc" id="reader-desc"></p>
+      </div>
+
+      <div class="prose" id="reader-prose"></div>
+    </article>
+
+    <!-- End-of-Text Quick Comprehension Check -->
+    <section class="comp-card" id="comp-card">
+      <div class="comp-header" onclick="toggleCompCard()">
+        <span>✅ Check Understanding — 3 Questions</span>
+        <span id="comp-chevron">▼</span>
+      </div>
+      <div class="comp-body" id="comp-body"></div>
+    </section>
+  </main>
+
+  <!-- ==================== STICKY BOTTOM AUDIO BAR ==================== -->
+  <div class="audio-bar">
+    <div class="audio-bar-inner">
+      <div class="audio-progress-track" id="audio-progress-track" onclick="seekByProgressBar(event)" title="Click to jump to sentence">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+      <div class="audio-controls-row">
+        <div class="audio-group">
+          <button class="audio-pill-btn" onclick="prevSentence()" title="Previous (←)">⏮</button>
+          <button class="play-main-btn" id="btn-play-pause" onclick="togglePlayPause()" title="Play/Pause (Space)">▶ Play</button>
+          <button class="audio-pill-btn" onclick="nextSentence()" title="Next (→)">⏭</button>
+        </div>
+        <div class="audio-group">
+          <button class="audio-pill-btn" id="btn-speed" onclick="cycleSpeed()" title="Playback speed">1.0x</button>
+          <button class="audio-pill-btn" id="btn-shadow-loop" onclick="toggleShadowLoop()" title="Shadowing Loop: Repeat sentence with 1.5s speaking pause">🔁 Loop</button>
+          <button class="audio-pill-btn" id="btn-engine-cycle" onclick="cycleAudioEngine()" title="Switch Audio Engine: AI Voice / Browser TTS / Visual Pacer">🤖 AI Voice</button>
+        </div>
+      </div>
+      <div class="audio-status-row">
+        <span id="audio-status-text">Ready • Press Space to play</span>
+        <span id="sentence-counter">1 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WORD TRANSLATION BUBBLE ==================== -->
+  <div class="word-bubble" id="word-bubble" role="dialog" aria-label="Word translation">
+    <div class="bubble-arrow" id="bubble-arrow"></div>
+    <div class="bubble-top">
+      <div class="bubble-word" id="bubble-word">palabra</div>
+      <div style="display:flex; gap:5px;">
+        <button class="btn btn-sm" id="bubble-speak-btn" title="Pronounce word">🔊</button>
+        <button class="btn btn-sm" onclick="closeBubble()" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="bubble-trans" id="bubble-trans">translation</div>
+    <div class="bubble-base" id="bubble-base"></div>
+    <div id="bubble-badge-wrap"></div>
+    <div class="bubble-note" id="bubble-note"></div>
+
+    <div class="bubble-extra-box" id="bubble-sentence-box"></div>
+    <div class="bubble-extra-box" id="bubble-ai-box"></div>
+
+    <div class="bubble-actions">
+      <button class="btn btn-sm" onclick="toggleBubbleSentence()">📝 Sentence</button>
+      <button class="btn btn-sm" onclick="askAiNuance()">✨ Ask AI</button>
+      <button class="btn btn-primary btn-sm" id="bubble-save-btn" onclick="toggleWordStatus('saved')">+ Save</button>
+      <button class="btn btn-sm" id="bubble-known-btn" onclick="toggleWordStatus('known')">✓ Known</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LIBRARY (STORIES & DIALOGUES) ==================== -->
+  <div class="modal-backdrop" id="modal-library" onclick="if(event.target===this) closeModal('modal-library')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px; font-weight:900;">📚 Paraguayan Library</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-library')">✕</button>
+      </div>
+      <div class="pill-tabs" id="library-filter-tabs">
+        <button class="pill-tab active" onclick="setLibraryFilter('all', this)">All</button>
+        <button class="pill-tab" onclick="setLibraryFilter('story', this)">📖 Stories</button>
+        <button class="pill-tab" onclick="setLibraryFilter('dialogue', this)">💬 Dialogues</button>
+      </div>
+      <div class="library-grid" id="library-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VOCAB, SRS FLASHCARDS & CLOZE ==================== -->
+  <div class="modal-backdrop" id="modal-vocab" onclick="if(event.target===this) closeModal('modal-vocab')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px; font-weight:900;">🧠 Vocabulary & SRS Trainer</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-vocab')">✕</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div class="pill-tabs" style="margin-bottom:0;">
+          <button class="pill-tab active" id="vtab-list" onclick="setVocabMode('list')">📋 List</button>
+          <button class="pill-tab" id="vtab-flash" onclick="setVocabMode('flashcard')">🃏 Flashcards</button>
+          <button class="pill-tab" id="vtab-cloze" onclick="setVocabMode('cloze')">🧩 Cloze</button>
+        </div>
+        <button class="btn btn-sm" onclick="exportVocabCSV()">⬇️ Anki CSV</button>
+      </div>
+      <div id="vocab-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AI CREATE STORY OR DIALOGUE ==================== -->
+  <div class="modal-backdrop" id="modal-create" onclick="if(event.target===this) closeModal('modal-create')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px; font-weight:900;">✨ Create Custom Paraguayan Text</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-create')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Format</label>
+        <select id="ai-format-select" class="form-input">
+          <option value="dialogue">💬 Everyday Dialogue (2 speakers)</option>
+          <option value="story">📖 Short Story (Narrative)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Scenario / Topic</label>
+        <input type="text" id="ai-topic-input" class="form-input" placeholder="e.g., Ordering coffee in Carmelitas, or chatting with a Bolt driver" />
+      </div>
+      <div class="form-group">
+        <label>Competence Level</label>
+        <select id="ai-level-select" class="form-input">
+          <option value="A1">A1 — Beginner</option>
+          <option value="A2">A2 — Elementary</option>
+          <option value="B1" selected>B1 — Intermediate</option>
+          <option value="B2">B2 — Upper Intermediate</option>
+          <option value="C1">C1 — Advanced</option>
+          <option value="C2">C2 — Mastery</option>
+          <option value="Native">🇵🇾 Native (Jopara + Asunción Cadence)</option>
+        </select>
+      </div>
+      <div id="ai-create-status" style="font-size:12.5px; font-weight:700; color:var(--accent); min-height:18px; margin-bottom:10px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeModal('modal-create')">Cancel</button>
+        <button class="btn btn-primary" id="btn-generate-ai" onclick="generateCustomText()">⚡ Generate &amp; Read</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PARAGUAYAN CHEAT SHEET ==================== -->
+  <div class="modal-backdrop" id="modal-cheatsheet" onclick="if(event.target===this) closeModal('modal-cheatsheet')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-size:18px; font-weight:900;">🇵🇾 Paraguayan Spanish Cheat Sheet</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-cheatsheet')">✕</button>
+      </div>
+      <div class="pill-tabs">
+        <button class="pill-tab active" onclick="renderCheatTab('voseo', this)">Voseo</button>
+        <button class="pill-tab" onclick="renderCheatTab('jopara', this)">Jopara Particles</button>
+        <button class="pill-tab" onclick="renderCheatTab('slang', this)">Street Slang</button>
+        <button class="pill-tab" onclick="renderCheatTab('pron', this)">Pronunciation</button>
+      </div>
+      <div id="cheatsheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DISPLAY & AUDIO SETTINGS ==================== -->
+  <div class="modal-backdrop" id="modal-settings" onclick="if(event.target===this) closeModal('modal-settings')">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h2 style="font-size:18px; font-weight:900;">⚙️ Display &amp; Audio Settings</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-settings')">✕</button>
+      </div>
+      <div class="setting-row">
+        <span>Theme</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" onclick="setTheme('light')">☀️ Light</button>
+          <button class="btn btn-sm" onclick="setTheme('sepia')">📜 Sepia</button>
+          <button class="btn btn-sm" onclick="setTheme('dark')">🌙 Dark</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Font Size (<span id="set-font-val">20</span>px)</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" onclick="changeFontSize(-2)">A-</button>
+          <button class="btn btn-sm" onclick="changeFontSize(2)">A+</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span>Word Underlines (Saved / Known)</span>
+        <button class="btn btn-sm" id="btn-set-underlines" onclick="toggleUnderlines()">On</button>
+      </div>
+      <div class="setting-row">
+        <span>Audio Engine</span>
+        <select id="settings-engine-select" class="form-input" style="width:auto; padding:5px 10px;" onchange="setAudioEngine(this.value)">
+          <option value="ai">🤖 AI Voice (Gemini TTS)</option>
+          <option value="browser">🗣️ Browser TTS (Self-Host)</option>
+          <option value="pacer">⏱️ Visual Pacer (Offline)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>Browser Spanish Voice</span>
+        <select id="settings-voice-select" class="form-input" style="width:190px; padding:5px 10px;" onchange="setBrowserVoice(this.value)"></select>
+      </div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-muted); line-height:1.45;">
+        <strong>Shortcuts:</strong> <code>Space</code> Play/Pause · <code>←/→</code> Prev/Next · <code>R</code> Replay · <code>T</code> Translations · <code>Esc</code> Close
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. STATE & PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'terere_read_v2';
+    const GEMINI_API_KEY = ""; // Provided automatically in Canvas runtime
+
+    let state = {
+      level: 'A2',
+      currentTextId: 'costanera',
+      theme: 'light',
+      readerSize: 20,
+      showUnderlines: true,
+      showInlineTrans: false,
+      audioEngine: 'ai', // 'ai' | 'browser' | 'pacer'
+      playbackRate: 1.0,
+      shadowLoop: false,
+      browserVoiceURI: '',
+      streak: 1,
+      lastVisitDate: new Date().toDateString(),
+      // vocabMap: { normalizedWord: { word, en, base, tag, note, sentence, status: 'saved'|'known', mastery: 'learning'|'familiar'|'known' } }
+      vocabMap: {},
+      customTexts: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+          const today = new Date().toDateString();
+          if (state.lastVisitDate !== today) {
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            state.streak = (state.lastVisitDate === yesterday) ? state.streak + 1 : 1;
+            state.lastVisitDate = today;
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+      updateTopStats();
+    }
+
+    /* ==========================================================================
+       2. 8 AUTHENTIC PARAGUAYAN TEXTS (4 STORIES + 4 DIALOGUES) × 7 LEVELS
+       ========================================================================== */
+    const TEXTS = [
+      /* 1. STORY: Mañanas en la Costanera */
+      {
+        id: 'costanera',
+        type: 'story',
+        emoji: '🧉',
+        title: 'Mañanas en la Costanera',
+        desc: 'Morning tereré & walk along Asunción’s waterfront promenade.',
+        questions: [
+          { q: 'Where does Mateo meet Sofía?', opts: ['On the Costanera of Asunción', 'At the airport', 'In Mercado 4'], ans: 0, exp: 'Mateo is walking along the Costanera waterfront by the Paraguay River.' },
+          { q: 'What is Sofía preparing on the bench?', opts: ['Hot coffee', 'Cold tereré with ice and herbs', 'Orange juice'], ans: 1, exp: 'She prepares tereré with ice-cold water and fresh yuyos (medicinal herbs).' },
+          { q: 'Why do they share the drink?', opts: ['Because it is raining', 'Because it is hot and tereré is a friendly Paraguayan ritual', 'Because Mateo is selling cups'], ans: 1, exp: 'Sharing tereré is the heart of Paraguayan hospitality, especially in the heat.' }
+        ],
+        levels: {
+          A1: [
+            { es: "El sol brilla en Asunción.", en: "The sun shines in Asunción." },
+            { es: "Mateo camina por la Costanera.", en: "Mateo walks along the Costanera." },
+            { es: "Hace mucho calor hoy.", en: "It is very hot today." },
+            { es: "Sofía toma tereré en un banco.", en: "Sofía drinks tereré on a bench." },
+            { es: "Ella sonríe y ofrece la guampa a Mateo.", en: "She smiles and offers the cup to Mateo." },
+            { es: "El agua está muy fría y rica.", en: "The water is very cold and delicious." }
+          ],
+          A2: [
+            { es: "A las ocho de la mañana, el sol ya calienta la Costanera de Asunción.", en: "At eight in the morning, the sun already warms the Asunción waterfront." },
+            { es: "Mateo camina despacio y mira el río Paraguay.", en: "Mateo walks slowly and looks at the Paraguay River." },
+            { es: "En un banco, Sofía prepara su termo con hielo y yuyos frescos.", en: "On a bench, Sofía prepares her thermos with ice and fresh herbs." },
+            { es: "¡Buen día! ¿Vos querés tomar un tereré conmigo?", en: "Good morning! Do you want to have a tereré with me?" },
+            { es: "Sí, gracias. Llegué ayer y tengo mucho calor.", en: "Yes, thank you. I arrived yesterday and I'm very hot." },
+            { es: "Mateo toma por la bombilla y se siente mucho mejor.", en: "Mateo drinks through the metal straw and feels much better." }
+          ],
+          B1: [
+            { es: "Aunque todavía era temprano, el calor ya se sentía fuerte en la Costanera de Asunción.", en: "Although it was still early, the heat was already felt strongly on the Asunción waterfront." },
+            { es: "Mateo caminaba mirando la bahía cuando una chica lo saludó desde un banco bajo la sombra.", en: "Mateo was walking looking at the bay when a girl greeted him from a bench in the shade." },
+            { es: "¡Che, buen día! ¿Vos sos nuevo por acá? Vení, sentate tranquilo.", en: "Hey, good morning! Are you new around here? Come, sit down and relax." },
+            { es: "Sofía le pasó la guampa con agua helada y menta recién machacada.", en: "Sofía handed him the cup with ice-cold water and freshly crushed mint." },
+            { es: "Mateo probó el primer sorbo y le sorprendió lo refrescante que era el tereré.", en: "Mateo tasted the first sip and was surprised how refreshing tereré was." },
+            { es: "Mientras pasaba un colectivo a lo lejos, empezaron a charlar como viejos amigos.", en: "While a bus passed in the distance, they started chatting like old friends." }
+          ],
+          B2: [
+            { es: "Apenas pasaban las ocho y el sol ya pegaba sin piedad sobre la Costanera de Asunción.", en: "It was barely past eight and the sun was already beating down mercilessly on the Asunción waterfront." },
+            { es: "Mateo contemplaba el río Paraguay cuando Sofía lo llamó con una sonrisa franca.", en: "Mateo was gazing at the Paraguay River when Sofía called out to him with a warm smile." },
+            { es: "Vení na, mirá el calor que hace hoy; tomá un tereré hína que esto revive a cualquiera.", en: "Come on, look how hot it is today; have a tereré right now, this revives anyone." },
+            { es: "Legalmente nunca había probado uno tan frío, confesó Mateo al devolver la guampa.", en: "Honestly I had never tried one so cold, Mateo confessed as he handed back the cup." },
+            { es: "Acá el tereré no es solo una bebida, es la excusa perfecta para frenar y conversar.", en: "Here tereré isn't just a drink, it's the perfect excuse to slow down and talk." },
+            { es: "Entre el aroma a yuyos y la brisa del río, Mateo sintió que la ciudad le daba la bienvenida.", en: "Between the aroma of herbs and the river breeze, Mateo felt the city welcoming him." }
+          ],
+          C1: [
+            { es: "El bochorno matinal se adueñaba de la Costanera mientras los primeros corredores buscaban refugio bajo los lapachos.", en: "The morning swelter was taking over the Costanera while the first runners sought refuge under the lapacho trees." },
+            { es: "Mateo, recién instalado en la capital, observaba el vaivén pausado de la bahía con cierta nostalgia.", en: "Mateo, newly settled in the capital, watched the unhurried sway of the bay with a touch of nostalgia." },
+            { es: "Sin formalidades innecesarias, Sofía le extendió la guampa y le hizo señas para que compartiera el banco.", en: "Without unnecessary formalities, Sofía extended the cup and motioned for him to share the bench." },
+            { es: "En Asunción uno aprende rápido que el diálogo florece alrededor de un termo bien cargado de hielo.", en: "In Asunción one learns quickly that conversation blossoms around a thermos packed with ice." },
+            { es: "Al percibir el frescor herbal del cedrón y la menta, Mateo comprendió el valor simbólico de aquel gesto.", en: "Sensing the herbal coolness of lemon verbena and mint, Mateo understood the symbolic value of that gesture." },
+            { es: "Lo que comenzó como una caminata solitaria terminó convirtiéndose en su primer vínculo genuino en Paraguay.", en: "What began as a solitary walk ended up becoming his first genuine bond in Paraguay." }
+          ],
+          C2: [
+            { es: "Antes de que el reloj marcara las nueve, la resolana ya reverberaba sobre el asfalto de la Costanera asuncena.", en: "Before the clock struck nine, the blinding glare was already shimmering over the asphalt of Asunción's waterfront." },
+            { es: "Mateo, forastero aún deslumbrado por la cadencia pausada del río, se detuvo a contemplar el horizonte fluvial.", en: "Mateo, a newcomer still dazzled by the unhurried cadence of the river, paused to contemplate the river horizon." },
+            { es: "Desde la penumbra de un lapacho, Sofía quebró el silencio con esa hospitalidad espontánea que define al país.", en: "From the dappled shade of a lapacho tree, Sofía broke the silence with that spontaneous hospitality that defines the country." },
+            { es: "Le tendió la guampa sudorosa de frío, inaugurando un ritual silencioso donde la confianza precede a las presentaciones.", en: "She handed him the cup beading with cold, inaugurating a quiet ritual where trust precedes introductions." },
+            { es: "El amargor sutil de la yerba, templado por yuyos machacados en mortero, disipó de golpe su sensación de extranjería.", en: "The subtle bitterness of the yerba, tempered by mortar-crushed herbs, dispelled his sense of being an outsider at once." },
+            { es: "Comprendió entonces que, en la geografía afectiva del Paraguay, nadie permanece ajeno tras compartir una ronda.", en: "He understood then that, in Paraguay's emotional geography, no one remains a stranger after sharing a round." }
+          ],
+          Native: [
+            { es: "Ocho en punto ha ya hace un calor de locos por la Costanera, ndé, imposible aguantar sin hielo.", en: "Eight sharp and it's already crazy hot along the Costanera, man, impossible to bear without ice." },
+            { es: "Mateo andaba paseando tranquilo hasta que Sofía le gritó desde un banco: ¡Mba'éichapa, che ra'a!", en: "Mateo was strolling calmly until Sofía called out from a bench: How's it going, my friend!" },
+            { es: "Vení na sentate un rato, ja'u la tereré hína que legalmente está purete con menta y limón.", en: "Come on sit down a bit, let's drink tereré right now because honestly it's awesome with mint and lemon." },
+            { es: "Kóa ko te salva la vida en este verano, he'i Sofía pasándole la guampa bien fría.", en: "This right here saves your life in this summer, said Sofía handing him the ice-cold cup." },
+            { es: "Mateo pegó un sorbo largo y dijo: ¡Iporã la nde tereré! Ndaipóri nada mejor que esto.", en: "Mateo took a long sip and said: Your tereré is great! There's nothing better than this." },
+            { es: "Nada de vyrorei, ahí mismo se quedaron charlando toda la mañana como si se conocieran de siempre.", en: "No nonsense, right there they stayed chatting all morning as if they'd known each other forever." }
+          ]
+        }
+      },
+
+      /* 2. DIALOGUE: En el Mercado 4: Remedios Yuyos */
+      {
+        id: 'mercado4',
+        type: 'dialogue',
+        emoji: '🌿',
+        title: 'En el Mercado 4: Remedios Yuyos',
+        desc: 'Everyday market interaction buying fresh herbs for tereré, friendly advice & haggling.',
+        questions: [
+          { q: 'What is Lucas looking for at Mercado 4?', opts: ['Fresh herbs (yuyos) for tereré', 'A new pair of shoes', 'A bus ticket'], ans: 0, exp: 'He is buying fresh medicinal herbs (remedios yuyos) for his tereré.' },
+          { q: 'What does Doña Rosa recommend for the heat?', opts: ['Mint and burrito', 'Hot tea', 'Black pepper'], ans: 0, exp: 'She recommends cooling herbs like menta and burrito.' },
+          { q: 'How does Doña Rosa treat Lucas?', opts: ['Rudely', 'Warmly, even giving him a little extra', 'She ignores him'], ans: 1, exp: 'She gives friendly advice and a little extra yapa (bonus).' }
+        ],
+        levels: {
+          A1: [
+            { speaker: "LUCAS", es: "Hola, señora. Busco yuyos para tereré.", en: "Hello, ma'am. I am looking for herbs for tereré." },
+            { speaker: "DOÑA ROSA", es: "Buen día, hijo. Tengo menta y limón frescos.", en: "Good morning, son. I have fresh mint and lemon." },
+            { speaker: "LUCAS", es: "Hace mucho calor hoy. ¿Qué es bueno?", en: "It is very hot today. What is good?" },
+            { speaker: "DOÑA ROSA", es: "La menta es muy refrescante. Llevá también burrito.", en: "Mint is very refreshing. Take burrito herb too." },
+            { speaker: "LUCAS", es: "Perfecto. ¿Cuánto cuesta todo?", en: "Perfect. How much does everything cost?" },
+            { speaker: "DOÑA ROSA", es: "Son cinco mil guaraníes. ¡Muchas gracias!", en: "It's five thousand guaraníes. Thank you very much!" }
+          ],
+          A2: [
+            { speaker: "LUCAS", es: "Buen día, Doña Rosa. ¿Tenés yuyos bien frescos hoy?", en: "Good morning, Doña Rosa. Do you have very fresh herbs today?" },
+            { speaker: "DOÑA ROSA", es: "¡Claro que sí! Recién llegaron del campo. ¿Qué querés llevar?", en: "Of course! They just arrived from the countryside. What do you want to take?" },
+            { speaker: "LUCAS", es: "Quiero algo refrescante porque el calor está fuerte.", en: "I want something refreshing because the heat is strong." },
+            { speaker: "DOÑA ROSA", es: "Te preparo menta, burrito y un poco de kapi'i katĩ. ¿Te gusta así?", en: "I'll prepare mint, burrito, and a bit of kapi'i katĩ for you. Do you like it like that?" },
+            { speaker: "LUCAS", es: "Sí, me encanta. ¿Me podés machacar un poquito?", en: "Yes, I love it. Can you crush it a little for me?" },
+            { speaker: "DOÑA ROSA", es: "Con gusto, mi hijo. Son cinco mil y te pongo una yapita.", en: "Gladly, my son. It's five thousand and I'll throw in a little extra." }
+          ],
+          B1: [
+            { speaker: "LUCAS", es: "Buen día, Doña Rosa. Qué movimiento tiene hoy el Mercado 4.", en: "Good morning, Doña Rosa. How busy Mercado 4 is today." },
+            { speaker: "DOÑA ROSA", es: "Así es siempre los sábados, che. Decime qué estás buscando para tu termo.", en: "That's how Saturdays always are, hey. Tell me what you're looking for for your thermos." },
+            { speaker: "LUCAS", es: "Necesito algo bien refrescante y que también ayude a la digestión.", en: "I need something very refreshing that also helps digestion." },
+            { speaker: "DOÑA ROSA", es: "Entonces llevá menta y burrito; si querés, te agrego cedrón para el aroma.", en: "Then take mint and burrito; if you want, I'll add lemon verbena for the aroma." },
+            { speaker: "LUCAS", es: "Trato hecho. ¿Me dejás todo en cinco mil si llevo dos mazos?", en: "Deal. Will you let me have it all for five thousand if I take two bunches?" },
+            { speaker: "DOÑA ROSA", es: "Bueno, tranquilo, por ser cliente te hago precio y te machaco bien.", en: "Alright, no problem, since you're a regular I'll give you a deal and crush it well." }
+          ],
+          B2: [
+            { speaker: "LUCAS", es: "¡Buen día, Doña Rosa! Legalmente vine volando antes de que se acaben los mejores yuyos.", en: "Good morning, Doña Rosa! Honestly I rushed over before the best herbs ran out." },
+            { speaker: "DOÑA ROSA", es: "Vení na, mirá lo verde que está esta menta. ¿Cómo andás del estómago hoy?", en: "Come here, look how green this mint is. How's your stomach doing today?" },
+            { speaker: "LUCAS", es: "Un poco pesado del asado de ayer, así que necesito algo refrescante hína.", en: "A bit heavy from yesterday's BBQ, so I need something refreshing right now." },
+            { speaker: "DOÑA ROSA", es: "Tomá burrito con menta y boldo; te va a dejar como nuevo en media hora.", en: "Take burrito with mint and boldo; it'll leave you feeling brand new in half an hour." },
+            { speaker: "LUCAS", es: "Sos una genia. ¿Cuánto te debo por este combo salvador?", en: "You're a genius. How much do I owe you for this lifesaving combo?" },
+            { speaker: "DOÑA ROSA", es: "Dame cinco mil nomás y llevate esta ramita extra de yapa.", en: "Just give me five thousand and take this extra sprig as a bonus." }
+          ],
+          C1: [
+            { speaker: "LUCAS", es: "Doña Rosa, qué gusto verla. Su puesto sigue siendo el más perfumado de todo el mercado.", en: "Doña Rosa, what a pleasure to see you. Your stall is still the most fragrant in the whole market." },
+            { speaker: "DOÑA ROSA", es: "Gracias, querido. La clave está en traer los remedios refrescantes antes del amanecer.", en: "Thank you, dear. The key is bringing in the cooling herbs before dawn." },
+            { speaker: "LUCAS", es: "Hoy busco una mezcla equilibrada: algo digestivo pero que no resulte demasiado amargo.", en: "Today I'm looking for a balanced blend: something digestive that doesn't turn out too bitter." },
+            { speaker: "DOÑA ROSA", es: "Te sugiero combinar burrito, menta piperita y una pizca de cedrón; queda aromático y suave.", en: "I suggest combining burrito, peppermint, and a pinch of lemon verbena; it turns out aromatic and smooth." },
+            { speaker: "LUCAS", es: "Suena impecable. ¿Le molestaría machacarlo en el mortero para que suelte el aceite?", en: "Sounds impeccable. Would you mind crushing it in the mortar so it releases the oils?" },
+            { speaker: "DOÑA ROSA", es: "Faltaba más. Aquí tenés tu bolsita lista; cinco mil guaraníes y buen provecho.", en: "Say no more. Here's your bag all ready; five thousand guaraníes and enjoy." }
+          ],
+          C2: [
+            { speaker: "LUCAS", es: "Doña Rosa, entre el bullicio del Mercado 4, su rincón botánico sigue siendo un oasis.", en: "Doña Rosa, amid the bustle of Mercado 4, your botanical corner remains an oasis." },
+            { speaker: "DOÑA ROSA", es: "Qué amable, muchacho. Hoy la cosecha vino espléndida gracias al rocío de la madrugada.", en: "How kind, young man. Today's harvest came in splendidly thanks to the pre-dawn dew." },
+            { speaker: "LUCAS", es: "Quisiera un preparado que atenúe este bochorno implacable sin opacar el sabor de la yerba.", en: "I'd like a blend that softens this relentless swelter without overshadowing the flavor of the yerba." },
+            { speaker: "DOÑA ROSA", es: "Nada supera la armonía del burrito con menta fresca y un toque medido de kapi'i katĩ.", en: "Nothing surpasses the harmony of burrito with fresh mint and a measured touch of kapi'i katĩ." },
+            { speaker: "LUCAS", es: "Confío ciegamente en su criterio de yuyera. ¿Podría darle unos golpes de mortero?", en: "I trust your herbalist judgment blindly. Could you give it a few taps with the mortar?" },
+            { speaker: "DOÑA ROSA", es: "Por supuesto; ya quedó en su punto exacto. Cinco mil, y que te rinda toda la jornada.", en: "Of course; it's at its exact peak now. Five thousand, and may it last you the whole day." }
+          ],
+          Native: [
+            { speaker: "LUCAS", es: "¡Mba'éichapa, Doña Rosa! ¿Ndaipóri piko menta bien fresca hoy?", en: "How are you, Doña Rosa! Don't you have super fresh mint today?" },
+            { speaker: "DOÑA ROSA", es: "¡Hay ko, che memby! Vení mirá, recién trajeron, está purete hína.", en: "I sure do, my child! Come look, they just brought it, it's awesome right now." },
+            { speaker: "LUCAS", es: "Legalmente hace un calor ndé, preparame na algo bien refrescante para mi termo.", en: "Honestly it's crazy hot, please prepare something super refreshing for my thermos." },
+            { speaker: "DOÑA ROSA", es: "Te pongo menta, burrito y un chiqui de kapi'i katĩ. Kóa ko te va a dejar iporã.", en: "I'll put mint, burrito, and a tiny bit of kapi'i katĩ. This right here will leave you feeling great." },
+            { speaker: "LUCAS", es: "Machacame na bien, Doña. ¿Cinco mil nomás piko?", en: "Crush it well for me please, Doña. Just five thousand?" },
+            { speaker: "DOÑA ROSA", es: "Cinco mil nomás, che ra'a, y llevá esta yapa para no hacer vyrorei con el calor.", en: "Just five thousand, my friend, and take this extra bit so you don't mess around with the heat." }
+          ]
+        }
+      },
+
+      /* 3. DIALOGUE: La Lomitería de la Esquina */
+      {
+        id: 'lomiteria',
+        type: 'dialogue',
+        emoji: '🥙',
+        title: 'La Lomitería de la Esquina',
+        desc: 'Ordering lomito árabe, mandioca & cold drinks with friends on a warm night.',
+        questions: [
+          { q: 'What does Ana order to eat?', opts: ['A lomito árabe', 'Sushi', 'A salad'], ans: 0, exp: 'Ana orders a lomito árabe, a Paraguayan late-night classic.' },
+          { q: 'What extra sauce is mentioned?', opts: ['Garlic sauce (salsa de ajo)', 'Soy sauce', 'Maple syrup'], ans: 0, exp: 'Garlic sauce (salsa de ajo) is the signature condiment at Paraguayan lomiterías.' },
+          { q: 'How are they paying?', opts: ['With QR / transfer or cash', 'With gold coins', 'They leave without paying'], ans: 0, exp: 'They confirm payment and order cold drinks to share.' }
+        ],
+        levels: {
+          A1: [
+            { speaker: "MOZO", es: "Buenas noches. ¿Qué desean pedir?", en: "Good evening. What would you like to order?" },
+            { speaker: "ANA", es: "Hola. Quiero un lomito árabe, por favor.", en: "Hello. I want a lomito árabe, please." },
+            { speaker: "DIEGO", es: "Para mí un lomito completo con papas fritas.", en: "For me a loaded lomito with french fries." },
+            { speaker: "MOZO", es: "¿Quieren salsa de ajo?", en: "Do you want garlic sauce?" },
+            { speaker: "ANA", es: "Sí, mucha salsa de ajo. Y dos gaseosas bien frías.", en: "Yes, lots of garlic sauce. And two very cold sodas." },
+            { speaker: "MOZO", es: "En diez minutos llega todo.", en: "Everything arrives in ten minutes." }
+          ],
+          A2: [
+            { speaker: "MOZO", es: "Buenas noches, chicos. ¿Ya saben qué van a comer?", en: "Good evening, guys. Do you already know what you're going to eat?" },
+            { speaker: "ANA", es: "Sí, yo quiero un lomito árabe de carne, sin cebolla por favor.", en: "Yes, I want a beef lomito árabe, without onion please." },
+            { speaker: "DIEGO", es: "Yo voy a pedir el lomito completo y una porción de mandioca frita.", en: "I'm going to order the loaded lomito and a side of fried cassava." },
+            { speaker: "MOZO", es: "Excelente. ¿Y para tomar qué les traigo?", en: "Excellent. And what can I bring you to drink?" },
+            { speaker: "ANA", es: "Traenos dos gaseosas bien heladas y bastante salsa de ajo.", en: "Bring us two ice-cold sodas and plenty of garlic sauce." },
+            { speaker: "MOZO", es: "Anotado. Enseguida sale de la plancha.", en: "Noted. It'll come right off the grill." }
+          ],
+          B1: [
+            { speaker: "MOZO", es: "Buenas noches, bienvenidos. ¿Qué les preparo esta noche?", en: "Good evening, welcome. What can I make for you tonight?" },
+            { speaker: "ANA", es: "Hola, che. Para mí un lomito árabe mixto, bien cargado de salsa de ajo.", en: "Hi there. For me a mixed lomito árabe, loaded with garlic sauce." },
+            { speaker: "DIEGO", es: "Yo me voy por un lomito clásico al plato con mandioca frita para compartir.", en: "I'm going for a classic plated lomito with fried cassava to share." },
+            { speaker: "MOZO", es: "¿El pan lo querés bien tostado o normal?", en: "Do you want the bread well toasted or regular?" },
+            { speaker: "DIEGO", es: "Bien tostado, por favor. Y traenos una jarra de jugo de pomelo bien frío.", en: "Well toasted, please. And bring us a pitcher of ice-cold grapefruit juice." },
+            { speaker: "MOZO", es: "Tranquilo, en quince minutos tienen todo caliente en la mesa.", en: "No worries, in fifteen minutes you'll have everything hot on the table." }
+          ],
+          B2: [
+            { speaker: "MOZO", es: "¿Cómo andan, gente? Hoy la plancha está a full, ¿qué les sirvo?", en: "How's it going, folks? The grill is going full blast tonight, what can I serve you?" },
+            { speaker: "ANA", es: "Vení, mirá que morimos de hambre: un lomito árabe de lomito vacuno y doble salsa de ajo.", en: "Come here, we're starving: a beef tenderloin lomito árabe and double garlic sauce." },
+            { speaker: "DIEGO", es: "Yo quiero el completo con huevo, queso y una porción de mandioca crocante hína.", en: "I want the loaded one with egg, cheese, and a side of crispy cassava right now." },
+            { speaker: "MOZO", es: "¿Aceptan esperar diez minutitos? Hay varios pedidos adelante.", en: "Are you okay waiting ten little minutes? There are a few orders ahead." },
+            { speaker: "ANA", es: "Legalmente no hay apuro, pero traenos na las bebidas primero así vamos brindando.", en: "Honestly there's no rush, but please bring us the drinks first so we can toast." },
+            { speaker: "MOZO", es: "Al toque salen las bebidas heladas y la salsa de la casa.", en: "Coming right up with the ice-cold drinks and the house sauce." }
+          ],
+          C1: [
+            { speaker: "MOZO", es: "Buenas noches. Me alegra verlos de nuevo por la esquina. ¿Lo de siempre?", en: "Good evening. Glad to see you back at the corner. The usual?" },
+            { speaker: "ANA", es: "Casi: hoy me tientan un lomito árabe bien dorado y generoso en salsa de ajo casera.", en: "Almost: tonight I'm tempted by a nicely browned lomito árabe generous with homemade garlic sauce." },
+            { speaker: "DIEGO", es: "A mí preparame un lomito completo en pan suave, acompañado de mandioca frita recién hecha.", en: "Make me a loaded lomito on soft bread, accompanied by freshly made fried cassava." },
+            { speaker: "MOZO", es: "¿Prefieren alguna salsa picante aparte o solo la clásica de ajo?", en: "Do you prefer any hot sauce on the side or just the classic garlic one?" },
+            { speaker: "DIEGO", es: "Traé ambas, por favor, y confirmame si podemos abonar con QR al terminar.", en: "Bring both, please, and confirm if we can pay with QR when we finish." },
+            { speaker: "MOZO", es: "Por supuesto, aceptamos QR y transferencia. En breve les acerco el pedido.", en: "Of course, we accept QR and bank transfer. I'll bring your order shortly." }
+          ],
+          C2: [
+            { speaker: "MOZO", es: "Buenas noches, señores. La brasa nocturna ya perfuma la vereda; ¿con qué los agasajamos hoy?", en: "Good evening, folks. The night grill is already scenting the sidewalk; what may we treat you to today?" },
+            { speaker: "ANA", es: "Optaré por un lomito árabe jugoso, envuelto en pan tibio y realzado con su célebre salsa de ajo.", en: "I'll opt for a juicy lomito árabe, wrapped in warm flatbread and elevated with your famous garlic sauce." },
+            { speaker: "DIEGO", es: "Secundo la moción con un lomito completo y mandioca dorada hasta lograr ese crujido exacto.", en: "I second the motion with a loaded lomito and cassava fried golden to that exact crunch." },
+            { speaker: "MOZO", es: "Una elección irreprochable. ¿Desean acompañar la cena con cerveza helada o jugo natural?", en: "An irreproachable choice. Would you like to pair dinner with ice-cold beer or fresh juice?" },
+            { speaker: "ANA", es: "Dos cervezas bien frías para templar esta noche húmeda de Asunción.", en: "Two ice-cold beers to temper this humid Asunción night." },
+            { speaker: "MOZO", es: "Marchando de inmediato; prometo que la espera será breve y gratificante.", en: "Coming right up; I promise the wait will be brief and rewarding." }
+          ],
+          Native: [
+            { speaker: "MOZO", es: "¡Mba'éichapa, muchachos! ¿Qué piko van a bajar hoy?", en: "How's it going, guys! What on earth are you having tonight?" },
+            { speaker: "ANA", es: "Che, me muero de hambre: tirame na un lomito árabe purete con mucha salsa de ajo.", en: "Hey, I'm starving: throw me an awesome lomito árabe with tons of garlic sauce." },
+            { speaker: "DIEGO", es: "Para mí un completo hína y mandioca frita para picar entre los dos, ja'u bien.", en: "For me a loaded one right now and fried cassava to snack on between us, let's eat well." },
+            { speaker: "MOZO", es: "¿Quieren picante también o ndaipóri necesidad?", en: "Do you want hot sauce too or no need?" },
+            { speaker: "DIEGO", es: "Traé nomás, che ra'a, y dos birras bien heladas que legalmente hace calor todavía.", en: "Just bring it, my friend, and two ice-cold beers because honestly it's still hot." },
+            { speaker: "MOZO", es: "¡Iporã! Al toque sale todo, tranqui nomás.", en: "Great! Everything's coming right out, just chill." }
+          ]
+        }
+      },
+
+      /* 4. STORY: Lluvia Roja en Encarnación */
+      {
+        id: 'encarnacion',
+        type: 'story',
+        emoji: '🌧️',
+        title: 'Lluvia Roja en Encarnación',
+        desc: 'A sudden red-earth summer storm in southern Paraguay and a forgotten blue envelope.',
+        questions: [
+          { q: 'Where does Clara take shelter from the storm?', opts: ['In a small café', 'On a boat', 'In a train'], ans: 0, exp: 'Clara ducks into a small corner café as the sudden summer storm hits.' },
+          { q: 'What does the stranger leave behind?', opts: ['A blue envelope', 'An umbrella', 'A guitar'], ans: 0, exp: 'He leaves a blue envelope on the table when he rushes out.' },
+          { q: 'What color is the soil in Encarnación?', opts: ['Red (tierra roja)', 'White sand', 'Gray gravel'], ans: 0, exp: 'Southern Paraguay (Itapúa) is famous for its rich red soil (tierra roja).' }
+        ],
+        levels: {
+          A1: [
+            { es: "El cielo en Encarnación está gris.", en: "The sky in Encarnación is gray." },
+            { es: "Clara entra en un café pequeño.", en: "Clara enters a small café." },
+            { es: "La lluvia cae muy fuerte.", en: "The rain falls very hard." },
+            { es: "La tierra roja moja la calle.", en: "The red earth wets the street." },
+            { es: "Un hombre sale rápido y deja un sobre azul.", en: "A man leaves quickly and leaves a blue envelope." },
+            { es: "Clara guarda el sobre para devolverlo.", en: "Clara keeps the envelope to return it." }
+          ],
+          A2: [
+            { es: "Una tormenta de verano llegó de golpe a Encarnación.", en: "A summer storm arrived suddenly in Encarnación." },
+            { es: "Clara miraba por la ventana del café mientras el agua corría por la calle.", en: "Clara looked out the café window while water ran down the street." },
+            { es: "Un hombre con impermeable entró corriendo y pidió un café rápido.", en: "A man in a raincoat ran in and ordered a quick coffee." },
+            { es: "Cuando salió apurado, olvidó un sobre azul sobre la mesa.", en: "When he left in a hurry, he forgot a blue envelope on the table." },
+            { es: "El mozo le dijo a Clara: Mirá, tiene una dirección del museo.", en: "The waiter told Clara: Look, it has a museum address." },
+            { es: "Clara decidió llevar el sobre apenas parara la lluvia.", en: "Clara decided to take the envelope as soon as the rain stopped." }
+          ],
+          B1: [
+            { es: "En Encarnación las tormentas de verano no avisan y en minutos forman un raudal.", en: "In Encarnación summer storms don't warn you and in minutes form a street flood." },
+            { es: "Clara se refugió en un café chiquito mientras la tierra roja teñía el agua.", en: "Clara took shelter in a tiny café while the red soil tinted the water." },
+            { es: "Un señor nervioso entró empapado, tomó un café fuerte y salió casi corriendo.", en: "A nervous man walked in soaked, drank a strong coffee, and left almost running." },
+            { es: "Sobre su silla quedó olvidado un sobre azul sellado con cinta.", en: "Left forgotten on his chair was a blue envelope sealed with tape." },
+            { es: "Che, mirá esto, le dijo Clara al mozo. Parece algo importante del museo viejo.", en: "Hey, look at this, Clara told the waiter. It looks like something important from the old museum." },
+            { es: "Cuando aflojó la lluvia, Clara salió decidida a devolvérselo antes del anochecer.", en: "When the rain eased up, Clara headed out determined to return it before nightfall." }
+          ],
+          B2: [
+            { es: "En cuestión de minutos, el cielo de Encarnación pasó de azul brillante a tormenta feroz.", en: "In a matter of minutes, the Encarnación sky went from bright blue to a fierce storm." },
+            { es: "Atrapada por un raudal que arrastraba tierra roja, Clara se metió en un café de esquina.", en: "Trapped by a street flood carrying red earth, Clara ducked into a corner café." },
+            { es: "A su lado, un desconocido empapado pidió un café bien cargado y desapareció bajo el aguacero.", en: "Beside her, a soaked stranger ordered a strong coffee and vanished into the downpour." },
+            { es: "Al mirar la mesa vacía, Clara descubrió un sobre azul con una nota urgente.", en: "Looking at the empty table, Clara discovered a blue envelope with an urgent note." },
+            { es: "Legalmente parece valioso hína, comentó el mozo; el museo queda a tres cuadras nomás.", en: "Honestly it looks valuable right now, the waiter remarked; the museum is just three blocks away." },
+            { es: "Apenas escampó, Clara salió esquivando charcos rojos rumbo a la plaza central.", en: "As soon as the rain let up, Clara stepped out dodging red puddles toward the central plaza." }
+          ],
+          C1: [
+            { es: "Los temporales estivales de Itapúa irrumpen con una violencia breve pero espectacular.", en: "Summer storms in Itapúa erupt with a brief yet spectacular violence." },
+            { es: "Refugiada tras los vidrios empañados de un café, Clara observaba los arroyos rojizos descender por la pendiente.", en: "Sheltered behind the fogged glass of a café, Clara watched reddish streams rush down the slope." },
+            { es: "Un cliente taciturno, empapado hasta los huesos, apuró su expreso y se marchó precipitadamente.", en: "A quiet customer, soaked to the bone, downed his espresso and departed hastily." },
+            { es: "Solo al levantarse advirtió Clara el sobre azul abandonado junto a la taza humeante.", en: "Only upon standing did Clara notice the blue envelope abandoned beside the steaming cup." },
+            { es: "Al distinguir el sello del archivo histórico municipal, comprendió que no podía dejarlo allí.", en: "Spotting the stamp of the municipal historical archive, she realized she couldn't leave it there." },
+            { es: "En cuanto cedió el diluvio, emprendió la caminata hacia el museo con el sobre resguardado bajo el brazo.", en: "As soon as the downpour eased, she set off toward the museum with the envelope tucked safely under her arm." }
+          ],
+          C2: [
+            { es: "Sobre Encarnación se desplomó uno de esos chaparrones subtropicales que disuelven la frontera entre el cielo y la tierra colorada.", en: "Over Encarnación broke one of those subtropical downpours that dissolve the border between sky and red earth." },
+            { es: "Guarecida en la penumbra cálida de un café ribereño, Clara contemplaba el vértigo ocre del raudal.", en: "Sheltered in the warm dimness of a riverside café, Clara watched the ochre rush of the street flood." },
+            { es: "Un forastero inquieto ingresó sacudiéndose el agua, bebió un sorbo febril y volvió a fundirse con la tormenta.", en: "A restless stranger stepped in shaking off the rain, took a feverish sip, and melted back into the storm." },
+            { es: "En la mesa contigua dejó, inadvertidamente, un sobre azul lacrado con caligrafía apremiante.", en: "On the adjoining table he inadvertently left a blue envelope sealed with urgent calligraphy." },
+            { es: "Intuyendo que contenía documentos irremplazables del museo local, Clara resolvió custodiarlo sin demora.", en: "Sensing it held irreplaceable documents from the local museum, Clara resolved to safeguard it without delay." },
+            { es: "Cuando las nubes se abrieron revelando un aire lavado y fragante, marchó decidida a restituir el hallazgo.", en: "When the clouds parted revealing washed, fragrant air, she marched determinedly to return the find." }
+          ],
+          Native: [
+            { es: "¡Ndé! En dos minutos se vino un raudal terrible en Encarnación y la tierra roja inundó toda la calle.", en: "Whoa! In two minutes a huge flood hit Encarnación and red mud flooded the whole street." },
+            { es: "Clara se metió corriendo en un cafecito porque legalmente no daba para seguir caminando hína.", en: "Clara ran into a little café because honestly there was no way to keep walking right then." },
+            { es: "Al lado suyo entró un señor todo mojado, bajó un café mbarete y salió rajando otra vez.", en: "Next to her a totally soaked man came in, downed a strong coffee, and took off running again." },
+            { es: "De repente Clara vio un sobre azul en la silla: ¿Qué piko dejó este señor acá?", en: "Suddenly Clara saw a blue envelope on the chair: What on earth did this guy leave here?" },
+            { es: "Kóa ko es del museo viejo, he'i el mozo. ¡Qué bajón si se pierde!", en: "This right here is from the old museum, said the waiter. What a bummer if it gets lost!" },
+            { es: "Apenas paró un chiqui la lluvia, Clara salió al toque a devolverlo, nada de vyrorei.", en: "As soon as the rain stopped a tiny bit, Clara went out right away to return it, no messing around." }
+          ]
+        }
+      },
+
+      /* 5. DIALOGUE: En la Farmacia del Barrio */
+      {
+        id: 'farmacia',
+        type: 'dialogue',
+        emoji: '💊',
+        title: 'En la Farmacia del Barrio',
+        desc: 'Everyday interaction describing a cold & headache, getting friendly pharmacist advice.',
+        questions: [
+          { q: 'What symptoms does Mateo have?', opts: ['A sore throat and headache', 'A broken arm', 'A toothache'], ans: 0, exp: 'He has a sore throat and headache from the air conditioning.' },
+          { q: 'Does Mateo have a fever?', opts: ['No, no fever', 'Yes, very high fever', 'He doesn’t say'], ans: 0, exp: 'He tells the pharmacist he does not have a fever.' },
+          { q: 'What does the pharmacist recommend?', opts: ['Paracetamol, throat lozenges, and plenty of water', 'Running a marathon', 'Drinking ice-cold soda'], ans: 0, exp: 'She recommends paracetamol, throat lozenges (pastillas para la garganta), and hydration.' }
+        ],
+        levels: {
+          A1: [
+            { speaker: "FARMACÉUTICA", es: "Hola, buen día. ¿En qué le puedo ayudar?", en: "Hello, good morning. How can I help you?" },
+            { speaker: "MATEO", es: "Buen día. Me duele la cabeza y la garganta.", en: "Good morning. My head and throat hurt." },
+            { speaker: "FARMACÉUTICA", es: "¿Tiene fiebre o tos?", en: "Do you have a fever or a cough?" },
+            { speaker: "MATEO", es: "No tengo fiebre, solo dolor de garganta.", en: "I don't have a fever, just a sore throat." },
+            { speaker: "FARMACÉUTICA", es: "Le doy paracetamol y pastillas de miel y limón.", en: "I'll give you paracetamol and honey-lemon lozenges." },
+            { speaker: "MATEO", es: "Muchas gracias. ¿Tomo una cada ocho horas?", en: "Thank you very much. Do I take one every eight hours?" }
+          ],
+          A2: [
+            { speaker: "FARMACÉUTICA", es: "Buen día, adelante. ¿Qué estás necesitando hoy?", en: "Good morning, come on in. What are you needing today?" },
+            { speaker: "MATEO", es: "Hola. Desde ayer me duele la garganta y tengo dolor de cabeza.", en: "Hello. Since yesterday my throat hurts and I have a headache." },
+            { speaker: "FARMACÉUTICA", es: "Seguro es el aire acondicionado. ¿Tenés fiebre o alergia a algún remedio?", en: "It's surely the air conditioning. Do you have a fever or allergy to any medicine?" },
+            { speaker: "MATEO", es: "No, fiebre no tengo y no soy alérgico a nada.", en: "No, I don't have a fever and I'm not allergic to anything." },
+            { speaker: "FARMACÉUTICA", es: "Entonces llevá este antigripal suave y pastillas para la garganta.", en: "Then take this mild cold medicine and throat lozenges." },
+            { speaker: "MATEO", es: "Genial, gracias. Voy a descansar y tomar mucha agua.", en: "Great, thank you. I'm going to rest and drink lots of water." }
+          ],
+          B1: [
+            { speaker: "FARMACÉUTICA", es: "Buen día, señor. Contame qué síntomas tenés.", en: "Good morning, sir. Tell me what symptoms you have." },
+            { speaker: "MATEO", es: "Amanecí con la garganta irritada y un dolor de cabeza molesto.", en: "I woke up with an irritated throat and an annoying headache." },
+            { speaker: "FARMACÉUTICA", es: "Este cambio de clima nos enferma a todos. ¿Tuviste fiebre anoche?", en: "This weather change makes all of us sick. Did you have a fever last night?" },
+            { speaker: "MATEO", es: "Por suerte no, pero me siento un poco decaído.", en: "Luckily no, but I feel a bit run down." },
+            { speaker: "FARMACÉUTICA", es: "Te recomiendo paracetamol cada ocho horas y caramelos con propóleo.", en: "I recommend paracetamol every eight hours and propolis lozenges." },
+            { speaker: "MATEO", es: "Perfecto, llevo ambos. Si no mejoro en dos días, voy al médico.", en: "Perfect, I'll take both. If I don't improve in two days, I'll go to the doctor." }
+          ],
+          B2: [
+            { speaker: "FARMACÉUTICA", es: "Buen día. ¿En qué te podemos ayudar hoy?", en: "Good morning. How can we help you today?" },
+            { speaker: "MATEO", es: "Legalmente creo que me agarró el aire acondicionado; tengo la garganta cerrada y dolor de cabeza.", en: "Honestly I think the air conditioning got me; my throat is tight and I have a headache." },
+            { speaker: "FARMACÉUTICA", es: "Pasa muchísimo cuando uno entra y sale del calor. ¿Sin fiebre ni congestión fuerte?", en: "It happens a ton when you go in and out of the heat. No fever or heavy congestion?" },
+            { speaker: "MATEO", es: "Sin fiebre por ahora, solo un malestar general hína.", en: "No fever for now, just a general achiness right now." },
+            { speaker: "FARMACÉUTICA", es: "Tomá este analgésico después de comer y evitá el tereré con demasiado hielo hoy.", en: "Take this pain reliever after eating and avoid tereré with too much ice today." },
+            { speaker: "MATEO", es: "¡Qué sacrificio! Pero te hago caso para recuperarme rápido.", en: "What a sacrifice! But I'll listen to you so I recover fast." }
+          ],
+          C1: [
+            { speaker: "FARMACÉUTICA", es: "Buenos días, bienvenido. ¿Busca algún medicamento en particular o necesita orientación?", en: "Good morning, welcome. Are you looking for a specific medicine or do you need guidance?" },
+            { speaker: "MATEO", es: "Agradecería su consejo: desde anoche presento carraspera persistente y una cefalea leve.", en: "I'd appreciate your advice: since last night I've had a persistent scratchy throat and a mild headache." },
+            { speaker: "FARMACÉUTICA", es: "El contraste térmico entre el exterior y las oficinas suele provocar faringitis leves. ¿Registra fiebre?", en: "The thermal contrast between outdoors and offices often causes mild pharyngitis. Any fever?" },
+            { speaker: "MATEO", es: "Ninguna, tampoco tengo antecedentes de alergias farmacológicas.", en: "None, and I have no history of drug allergies either." },
+            { speaker: "FARMACÉUTICA", es: "Le sugiero paracetamol de quinientos miligramos y un spray antiséptico local.", en: "I suggest 500mg paracetamol and a local antiseptic throat spray." },
+            { speaker: "MATEO", es: "Excelente, me llevo ambos. Muy amable por su atención.", en: "Excellent, I'll take both. Very kind of you for your help." }
+          ],
+          C2: [
+            { speaker: "FARMACÉUTICA", es: "Buenos días. Dígame qué dolencia lo trae por aquí y veremos la alternativa más adecuada.", en: "Good morning. Tell me what ailment brings you here and we'll find the most suitable option." },
+            { speaker: "MATEO", es: "Me aqueja una irritación faríngea insidiosa acompañada de pesadez craneal desde el amanecer.", en: "I'm troubled by a persistent throat irritation accompanied by head heaviness since dawn." },
+            { speaker: "FARMACÉUTICA", es: "Un cuadro harto frecuente en esta época. ¿Descartamos fiebre alta y alergias a analgésicos?", en: "A very common picture this time of year. Can we rule out high fever and painkiller allergies?" },
+            { speaker: "MATEO", es: "Descartados ambos; mi temperatura es normal y tolero bien los fármacos habituales.", en: "Both ruled out; my temperature is normal and I tolerate standard medications well." },
+            { speaker: "FARMACÉUTICA", es: "En ese caso, un antipirético suave, hidratación constante y reposo vocal bastarán por ahora.", en: "In that case, a mild analgesic, constant hydration, and vocal rest will suffice for now." },
+            { speaker: "MATEO", es: "Seguiré sus indicaciones al pie de la letra. Muchísimas gracias.", en: "I shall follow your instructions to the letter. Thank you very much." }
+          ],
+          Native: [
+            { speaker: "FARMACÉUTICA", es: "¡Buen día! ¿Qué piko te pasó? Tenés cara de cansado hína.", en: "Good morning! What on earth happened to you? You look tired right now." },
+            { speaker: "MATEO", es: "Legalmente me mató el aire acondicionado, me duele toda la garganta y la cabeza.", en: "Honestly the AC killed me, my whole throat and head hurt." },
+            { speaker: "FARMACÉUTICA", es: "¿No tenés fiebre ni nada? Porque si no, es resfrío nomás.", en: "You don't have a fever or anything? Because if not, it's just a cold." },
+            { speaker: "MATEO", es: "Ndaipóri fiebre, por suerte, pero dame na algo fuerte para aguantar el trabajo.", en: "No fever, luckily, but please give me something strong to get through work." },
+            { speaker: "FARMACÉUTICA", es: "Llevá este antigripal y pastillas de miel. Y cero tereré helado hoy, ¿eh?", en: "Take this cold med and honey lozenges. And zero ice-cold tereré today, okay?" },
+            { speaker: "MATEO", es: "¡Ndé, qué bajón! Pero iporã, voy a hacer caso.", en: "Whoa, what a bummer! Alright, I'll listen." }
+          ]
+        }
+      },
+
+      /* 6. STORY: El Último Colectivo por Calle Palma */
+      {
+        id: 'palma',
+        type: 'story',
+        emoji: '🎸',
+        title: 'El Último Colectivo por Calle Palma',
+        desc: 'A late-night bus ride through historic downtown Asunción and a lost songbook.',
+        questions: [
+          { q: 'What does Lucas drop while running for the bus?', opts: ['His song notebook', 'His wallet', 'His hat'], ans: 0, exp: 'His notebook full of handwritten song lyrics falls onto the sidewalk.' },
+          { q: 'How does Ana contact Lucas?', opts: ['Using the phone number written inside the notebook', 'By shouting from a balcony', 'Through the radio'], ans: 0, exp: 'She finds his phone number written on the cover and texts him.' },
+          { q: 'Where does this story take place?', opts: ['Calle Palma in downtown Asunción', 'Encarnación beach', 'Ciudad del Este'], ans: 0, exp: 'Calle Palma is the historic main street of downtown Asunción.' }
+        ],
+        levels: {
+          A1: [
+            { es: "Es de noche en Calle Palma.", en: "It is night on Calle Palma." },
+            { es: "Lucas toca la guitarra en un bar.", en: "Lucas plays guitar in a bar." },
+            { es: "Después, él corre para tomar el colectivo.", en: "Afterward, he runs to catch the bus." },
+            { es: "Su cuaderno de canciones cae al suelo.", en: "His song notebook falls to the ground." },
+            { es: "Ana ve el cuaderno y encuentra su teléfono.", en: "Ana sees the notebook and finds his phone number." },
+            { es: "Ella le manda un mensaje y Lucas vuelve feliz.", en: "She sends him a message and Lucas returns happy." }
+          ],
+          A2: [
+            { es: "La música terminó tarde en Calle Palma y Lucas guardó su guitarra rápido.", en: "The music ended late on Calle Palma and Lucas packed his guitar quickly." },
+            { es: "Tenía que alcanzar el último colectivo para volver a su barrio.", en: "He had to catch the last bus to get back to his neighborhood." },
+            { es: "Mientras corría, su cuaderno de letras cayó cerca de la parada.", en: "While running, his lyrics notebook fell near the bus stop." },
+            { es: "Ana lo levantó justo cuando el colectivo arrancaba.", en: "Ana picked it up just as the bus was pulling away." },
+            { es: "En la primera página estaba el número de teléfono de Lucas.", en: "On the first page was Lucas's phone number." },
+            { es: "Diez minutos después, Lucas volvió aliviado y le invitó un lomito.", en: "Ten minutes later, Lucas returned relieved and treated her to a lomito." }
+          ],
+          B1: [
+            { es: "Ya era casi medianoche en Calle Palma cuando Lucas terminó de tocar su última polca.", en: "It was almost midnight on Calle Palma when Lucas finished playing his last polka." },
+            { es: "Salió apurado para agarrar el último colectivo, pero su cuaderno se deslizó de la mochila.", en: "He rushed out to catch the last bus, but his notebook slipped out of his backpack." },
+            { es: "Ana, que volvía de cenar con amigos, vio el cuaderno tirado en la vereda.", en: "Ana, who was coming back from dinner with friends, saw the notebook lying on the sidewalk." },
+            { es: "¡Che, mirá! Alguien perdió todas sus canciones, dijo preocupada.", en: "Hey, look! Someone lost all their songs, she said worriedly." },
+            { es: "Por suerte encontró el teléfono en la tapa y le escribió enseguida.", en: "Luckily she found the phone number on the cover and texted him right away." },
+            { es: "Lucas regresó enseguida en Bolt, agradecido de no haber perdido meses de trabajo.", en: "Lucas came right back in a Bolt, grateful not to have lost months of work." }
+          ],
+          B2: [
+            { es: "A medianoche, las luces viejas de Calle Palma reflejaban el final de una noche llena de música.", en: "At midnight, the old lights of Calle Palma reflected the end of a night full of music." },
+            { es: "Lucas corrió media cuadra para no perder el último colectivo, sin notar que su cuaderno se caía.", en: "Lucas ran half a block so he wouldn't miss the last bus, without noticing his notebook falling." },
+            { es: "Ana lo levantó y hojeó las letras escritas a mano: ¡Qué bajón perder esto legalmente!", en: "Ana picked it up and flipped through the handwritten lyrics: What a bummer to lose this honestly!" },
+            { es: "En la contratapa había un número junto a una nota: Si encontrás esto, te invito un lomito.", en: "On the back cover there was a number next to a note: If you find this, I'll buy you a lomito." },
+            { es: "Ana sonrió y le escribió al toque: Vení tranquilo, tu cuaderno está a salvo hína.", en: "Ana smiled and texted him right away: Come without worry, your notebook is safe right now." },
+            { es: "Esa noche, entre risas y salsa de ajo, Lucas prometió dedicarle una canción.", en: "That night, between laughs and garlic sauce, Lucas promised to dedicate a song to her." }
+          ],
+          C1: [
+            { es: "Cuando el centro histórico de Asunción comenzaba a vaciarse, Lucas afinó el último acorde de su presentación.", en: "As downtown Asunción began to empty out, Lucas played the final chord of his set." },
+            { es: "En su carrera apresurada por alcanzar el último colectivo de la línea, extravió su cuaderno de composiciones.", en: "In his hurried dash to catch the last bus on the line, he dropped his composition notebook." },
+            { es: "Ana, transeúnte atenta, lo recogió de la acera y advirtió de inmediato el valor afectivo de aquellas páginas.", en: "Ana, an attentive passerby, picked it up from the sidewalk and immediately sensed the emotional value of those pages." },
+            { es: "Al hallar un contacto en la contratapa, no dudó en enviarle un mensaje tranquilizador.", en: "Finding a contact on the back cover, she didn't hesitate to send him a reassuring message." },
+            { es: "Apenas diez minutos más tarde, Lucas regresó agitado, celebrando el reencuentro como un pequeño milagro urbano.", en: "Barely ten minutes later, Lucas returned out of breath, celebrating the reunion like a small urban miracle." },
+            { es: "Cumplió su promesa escrita y ambos cerraron la velada compartiendo anécdotas bajo el aire tibio.", en: "He kept his written promise and both closed the evening sharing stories under the warm air." }
+          ],
+          C2: [
+            { es: "Bajo la pátina nostálgica de las fachadas de Calle Palma, la música se apagó dejando paso al murmullo nocturno.", en: "Beneath the nostalgic patina of Calle Palma's facades, the music faded giving way to the night murmur." },
+            { es: "Apremiado por el rugido lejano del último colectivo, Lucas corrió sin percatarse de que su manuscrito se desprendía del bolso.", en: "Pressed by the distant roar of the last bus, Lucas ran unaware that his manuscript slipped from his bag." },
+            { es: "Ana rescató el volumen del pavimento y, al descifrar aquellos versos manuscritos, presintió la angustia de su autor.", en: "Ana rescued the volume from the pavement and, deciphering those handwritten verses, sensed its author's anguish." },
+            { es: "Guiada por una inscripción humorística en la contratapa, le cursó un aviso inmediato.", en: "Guided by a humorous inscription on the back cover, she sent him an immediate notice." },
+            { es: "El guitarrista retornó febril, desbordado de gratitud ante la restitución intacta de su repertorio.", en: "The guitarist returned breathless, overflowing with gratitude at the intact return of his repertoire." },
+            { es: "Así descubrió que extraviar el último autobús puede, a veces, inaugurar una historia memorable.", en: "Thus he discovered that missing the last bus can, at times, inaugurate a memorable story." }
+          ],
+          Native: [
+            { es: "Medianoche ya en Calle Palma y Lucas salió rajando para no perder el último colectivo.", en: "Already midnight on Calle Palma and Lucas took off running so he wouldn't miss the last bus." },
+            { es: "En el apuro se le cayó su cuaderno de canciones por la vereda y ni cuenta se dio.", en: "In the rush his song notebook fell on the sidewalk and he didn't even notice." },
+            { es: "Justo pasó Ana, lo levantó y dijo: ¡Ndé, qué bajón! Todas sus letras están acá hína.", en: "Just then Ana passed by, picked it up and said: Whoa, what a bummer! All his lyrics are right here." },
+            { es: "Por suerte tenía su número anotado y le escribió al toque: Che ra'a, encontré tu cuaderno.", en: "Luckily it had his number written down and she texted him right away: My friend, I found your notebook." },
+            { es: "Lucas pegó la vuelta en Bolt en cinco minutos: ¡Legalmente me salvaste la vida, qué purete sos!", en: "Lucas turned right back in a Bolt in five minutes: Honestly you saved my life, you're awesome!" },
+            { es: "Al final se fueron a comer lomito y terminó siendo la mejor noche, iporã todo.", en: "In the end they went to eat lomito and it ended up being the best night, everything was great." }
+          ]
+        }
+      },
+
+      /* 7. DIALOGUE: Buscando Alquiler en Villa Morra */
+      {
+        id: 'alquiler',
+        type: 'dialogue',
+        emoji: '🏢',
+        title: 'Buscando Alquiler en Villa Morra',
+        desc: 'Chatting with a landlord about rent, expensas, air conditioning, and moving in.',
+        questions: [
+          { q: 'Which neighborhood is the apartment in?', opts: ['Villa Morra', 'The countryside', 'A mountain town'], ans: 0, exp: 'Villa Morra is a popular, walkable neighborhood in Asunción.' },
+          { q: 'What essential appliance does Sofía ask about?', opts: ['Air conditioning (aire acondicionado)', 'A fireplace', 'A snow shovel'], ans: 0, exp: 'In Asunción’s warm climate, air conditioning in the bedroom and living room is essential.' },
+          { q: 'What are "expensas"?', opts: ['Monthly building maintenance fees', 'Restaurant tips', 'Bus tickets'], ans: 0, exp: 'Expensas are the monthly condo/building maintenance fees.' }
+        ],
+        levels: {
+          A1: [
+            { speaker: "SOFÍA", es: "Hola, llamo por el departamento en Villa Morra.", en: "Hello, I am calling about the apartment in Villa Morra." },
+            { speaker: "PROPIETARIO", es: "Buen día. Sí, todavía está disponible.", en: "Good morning. Yes, it is still available." },
+            { speaker: "SOFÍA", es: "¿Tiene aire acondicionado?", en: "Does it have air conditioning?" },
+            { speaker: "PROPIETARIO", es: "Sí, tiene aire en la sala y en el dormitorio.", en: "Yes, it has AC in the living room and in the bedroom." },
+            { speaker: "SOFÍA", es: "¿Cuánto es el alquiler por mes?", en: "How much is the rent per month?" },
+            { speaker: "PROPIETARIO", es: "Tres millones de guaraníes, con expensas incluidas.", en: "Three million guaraníes, with building fees included." }
+          ],
+          A2: [
+            { speaker: "SOFÍA", es: "Buen día, señor. Vi su anuncio del departamento en Villa Morra.", en: "Good morning, sir. I saw your ad for the apartment in Villa Morra." },
+            { speaker: "PROPIETARIO", es: "Hola, Sofía. Sí, tiene un dormitorio, balcón y cochera.", en: "Hello, Sofía. Yes, it has one bedroom, a balcony, and a parking spot." },
+            { speaker: "SOFÍA", es: "¿Las expensas y el agua están incluidas en el precio?", en: "Are the building fees and water included in the price?" },
+            { speaker: "PROPIETARIO", es: "Sí, solo pagás la luz aparte según tu consumo.", en: "Yes, you only pay electricity separately according to your usage." },
+            { speaker: "SOFÍA", es: "Qué bien. ¿Podés mostrarme el lugar mañana por la tarde?", en: "How great. Can you show me the place tomorrow afternoon?" },
+            { speaker: "PROPIETARIO", es: "Claro, te espero a las cuatro. Te mando la ubicación.", en: "Sure, I'll expect you at four. I'll send you the location." }
+          ],
+          B1: [
+            { speaker: "SOFÍA", es: "Hola, buenas tardes. Te escribo por el alquiler en Villa Morra; ¿sigue libre?", en: "Hello, good afternoon. I'm writing about the rental in Villa Morra; is it still free?" },
+            { speaker: "PROPIETARIO", es: "Buenas tardes. Sí, se desocupa el primero del mes que viene.", en: "Good afternoon. Yes, it becomes vacant on the first of next month." },
+            { speaker: "SOFÍA", es: "Perfecto. ¿Me confirmás si los aires acondicionados funcionan bien?", en: "Perfect. Can you confirm if the air conditioners work well?" },
+            { speaker: "PROPIETARIO", es: "Tranquila, les hicimos mantenimiento el mes pasado y enfrían bárbaro.", en: "Don't worry, we serviced them last month and they cool great." },
+            { speaker: "SOFÍA", es: "¿Piden un mes de garantía y contrato por un año?", en: "Do you ask for one month's deposit and a one-year contract?" },
+            { speaker: "PROPIETARIO", es: "Exacto. Si querés pasar a verlo mañana, coordinamos la hora.", en: "Exactly. If you want to stop by to see it tomorrow, let's coordinate the time." }
+          ],
+          B2: [
+            { speaker: "SOFÍA", es: "¡Buenas! Legalmente me encantaron las fotos del depto en Villa Morra. ¿Sigue disponible?", en: "Hi there! Honestly I loved the photos of the apartment in Villa Morra. Is it still available?" },
+            { speaker: "PROPIETARIO", es: "Sí, todavía está libre. Queda a dos cuadras de Mariscal López, zona súper tranquila.", en: "Yes, it's still free. It's two blocks from Mariscal López, super quiet area." },
+            { speaker: "SOFÍA", es: "Contame na el tema de las expensas y la ANDE; ¿cómo se maneja?", en: "Please tell me about the building fees and ANDE electricity; how is that handled?" },
+            { speaker: "PROPIETARIO", es: "Expensas y agua ya entran en el alquiler; la ANDE va por tu cuenta hína.", en: "Building fees and water are already in the rent; ANDE electricity is on you." },
+            { speaker: "SOFÍA", es: "¿Aceptan mascotas chicas? Tengo un gato súper tranquilo.", en: "Do you allow small pets? I have a super chill cat." },
+            { speaker: "PROPIETARIO", es: "Sin problema con un gato. Vení a verlo mañana y cerramos si te convence.", en: "No problem with a cat. Come see it tomorrow and we'll close the deal if you like it." }
+          ],
+          C1: [
+            { speaker: "SOFÍA", es: "Buenas tardes. Me comunico por el departamento publicado en Villa Morra; ¿continúa disponible?", en: "Good afternoon. I'm reaching out about the apartment listed in Villa Morra; is it still available?" },
+            { speaker: "PROPIETARIO", es: "Buenas tardes. Así es, cuenta con sesenta metros cuadrados, balcón y cochera techada.", en: "Good afternoon. Indeed, it has sixty square meters, a balcony, and covered parking." },
+            { speaker: "SOFÍA", es: "Quisiera confirmar si el monto mensual incluye expensas ordinarias e IVA.", en: "I'd like to confirm whether the monthly amount includes regular building fees and VAT." },
+            { speaker: "PROPIETARIO", es: "El precio publicado ya contempla ambos rubros; únicamente queda aparte el consumo eléctrico.", en: "The listed price already covers both items; only electricity consumption is separate." },
+            { speaker: "SOFÍA", es: "Excelente. ¿Existe flexibilidad para ingresar una semana antes del primero?", en: "Excellent. Is there flexibility to move in a week before the first?" },
+            { speaker: "PROPIETARIO", es: "Podríamos prorratear esos días sin inconveniente. Coordinemos una visita para mañana.", en: "We could prorate those days without issue. Let's schedule a visit for tomorrow." }
+          ],
+          C2: [
+            { speaker: "SOFÍA", es: "Buenas tardes. Le escribo interesada en el inmueble de Villa Morra; su ubicación resulta inmejorable.", en: "Good afternoon. I'm writing regarding the property in Villa Morra; its location is unbeatable." },
+            { speaker: "PROPIETARIO", es: "Un gusto saludarla. Efectivamente, sigue vacante y posee excelente iluminación natural.", en: "A pleasure to greet you. Indeed, it remains vacant and boasts excellent natural lighting." },
+            { speaker: "SOFÍA", es: "Antes de agendar la inspección, ¿podría precisarme las condiciones contractuales y expensas?", en: "Before scheduling the viewing, could you specify the contractual terms and building fees?" },
+            { speaker: "PROPIETARIO", es: "Contrato anual renovable, depósito equivalente a un canon y expensas íntegramente absorbidas.", en: "Renewable annual lease, deposit equal to one month's rent, and building fees fully included." },
+            { speaker: "SOFÍA", es: "Me parece sumamente razonable. ¿Los equipos de climatización cuentan con mantenimiento reciente?", en: "That seems thoroughly reasonable. Have the air conditioning units had recent maintenance?" },
+            { speaker: "PROPIETARIO", es: "Fueron revisados la semana pasada. Con mucho gusto la recibo mañana a las dieciséis.", en: "They were serviced last week. I'll gladly receive you tomorrow at 4:00 PM." }
+          ],
+          Native: [
+            { speaker: "SOFÍA", es: "¡Mba'éichapa! Te escribo por el depto de Villa Morra, ¿sigue libre piko?", en: "How's it going! Writing about the Villa Morra apartment, is it still free?" },
+            { speaker: "PROPIETARIO", es: "Sí ko, libre todavía. Está purete, con balcón y cochera bajo techo.", en: "Yes indeed, still free. It's awesome, with a balcony and covered parking." },
+            { speaker: "SOFÍA", es: "Decime na, ¿el aire enfría bien? Porque en verano acá ndaipóri perdón sin buen aire.", en: "Tell me please, does the AC cool well? Because in summer here there's no mercy without good AC." },
+            { speaker: "PROPIETARIO", es: "Enfría de lujo hína, recién le hicimos service. Expensas ya entran en el precio.", en: "Cools like a dream right now, we just serviced it. Building fees are already in the price." },
+            { speaker: "SOFÍA", es: "¡Iporã! ¿Puedo pasar mañana a mirar un chiqui después del laburo?", en: "Great! Can I stop by tomorrow to take a quick look after work?" },
+            { speaker: "PROPIETARIO", es: "Vení nomás a las cinco, che, te paso la ubi por WhatsApp.", en: "Just come at five, hey, I'll send you the location pin on WhatsApp." }
+          ]
+        }
+      },
+
+      /* 8. STORY: Domingo de Asado y Clásico */
+      {
+        id: 'asado',
+        type: 'story',
+        emoji: '⚽',
+        title: 'Domingo de Asado y Clásico',
+        desc: 'Family Sunday BBQ, Cerro Porteño vs. Olimpia football banter, and sopa paraguaya.',
+        questions: [
+          { q: 'Which two Paraguayan football clubs play the "Clásico"?', opts: ['Cerro Porteño and Olimpia', 'Real Madrid and Barcelona', 'Boca and River'], ans: 0, exp: 'Cerro Porteño vs. Olimpia is Paraguay’s iconic Superclásico.' },
+          { q: 'What dish does Grandma bring out?', opts: ['Sopa paraguaya', 'Pizza', 'Tacos'], ans: 0, exp: 'Grandma brings out freshly baked sopa paraguaya (savory Paraguayan cornbread).' },
+          { q: 'How does the match end?', opts: ['In a tie (empate)', 'It gets canceled', '10 to 0'], ans: 0, exp: 'The match ends in a draw, keeping family peace for the rest of the Sunday.' }
+        ],
+        levels: {
+          A1: [
+            { es: "Es domingo en casa de la familia.", en: "It is Sunday at the family home." },
+            { es: "El tío Carlos prepara el asado en el patio.", en: "Uncle Carlos prepares the barbecue in the yard." },
+            { es: "Hay carne, chorizo y mandioca.", en: "There is meat, sausage, and cassava." },
+            { es: "Todos miran el partido de Cerro y Olimpia.", en: "Everyone watches the Cerro and Olimpia match." },
+            { es: "La abuela trae sopa paraguaya caliente.", en: "Grandma brings warm sopa paraguaya." },
+            { es: "El partido termina en empate y todos ríen.", en: "The match ends in a tie and everyone laughs." }
+          ],
+          A2: [
+            { es: "El domingo al mediodía, el humo del asado perfuma todo el patio.", en: "On Sunday at noon, the barbecue smoke scents the whole yard." },
+            { es: "El tío Carlos cuida la parrilla mientras sirve mandioca caliente.", en: "Uncle Carlos tends the grill while serving hot cassava." },
+            { es: "En la tele empieza el clásico entre Cerro Porteño y Olimpia.", en: "On TV the derby between Cerro Porteño and Olimpia begins." },
+            { es: "Vení, probá este chorizo antes de que se termine, le dice Carlos a Diego.", en: "Come, try this sausage before it runs out, Carlos tells Diego." },
+            { es: "Al final hubo un gol en el último minuto y el partido terminó empatado.", en: "In the end there was a last-minute goal and the match ended tied." },
+            { es: "Después de comer, la familia tomó tereré bajo la sombra del mango.", en: "After eating, the family drank tereré under the shade of the mango tree." }
+          ],
+          B1: [
+            { es: "No hay domingo paraguayo sin olor a carbón, mandioca hervida y fútbol en la tele.", en: "There is no Paraguayan Sunday without the smell of charcoal, boiled cassava, and football on TV." },
+            { es: "El tío Carlos manejaba la parrilla como un experto mientras la familia discutía del clásico.", en: "Uncle Carlos handled the grill like an expert while the family argued about the derby." },
+            { es: "¡Vení, Diego! ¿Vos creés que tu equipo va a aguantar hoy?, bromeó Carlos.", en: "Come here, Diego! Do you think your team will hold up today?, Carlos joked." },
+            { es: "Tranquilo, tío, mirá el partido y después hablamos, respondió Diego sonriendo.", en: "Relax, uncle, watch the match and then we'll talk, Diego replied smiling." },
+            { es: "Cuando la abuela trajo la sopa paraguaya dorada, todos dejaron de discutir.", en: "When grandma brought the golden sopa paraguaya, everyone stopped arguing." },
+            { es: "El empate final dejó paz en el patio y una larga sobremesa con tereré.", en: "The final draw left peace in the yard and a long after-meal chat with tereré." }
+          ],
+          B2: [
+            { es: "El domingo en el patio tenía su banda sonora clásica: carbón encendido, risas y el relator del clásico.", en: "Sunday in the yard had its classic soundtrack: lit charcoal, laughter, and the derby commentator." },
+            { es: "El tío Carlos daba vuelta la costilla mientras lanzaba bromas sobre Cerro y Olimpia.", en: "Uncle Carlos flipped the ribs while tossing jokes about Cerro and Olimpia." },
+            { es: "Decime la verdad, Diego: ¿vos legalmente pensás que van a hacer un gol hoy?", en: "Tell me the truth, Diego: do you honestly think you guys are going to score a goal today?" },
+            { es: "Esperá na al segundo tiempo, tío, que ahí se ve quién tiene más aguante hína.", en: "Just wait for the second half, uncle, that's when you see who has more grit right now." },
+            { es: "Justo cuando el debate subía de tono, apareció la abuela con su famosa sopa paraguaya.", en: "Just as the debate was heating up, grandma appeared with her famous sopa paraguaya." },
+            { es: "Al final empataron y, con la panza llena, celebraron la paz familiar bajo el mango.", en: "In the end they tied and, with full bellies, celebrated family peace under the mango tree." }
+          ],
+          C1: [
+            { es: "El ritual dominical reunía a tres generaciones alrededor de la parrilla y del televisor orientado hacia el patio.", en: "The Sunday ritual gathered three generations around the grill and the TV angled toward the yard." },
+            { es: "Mientras el tío Carlos vigilaba el punto exacto de la costilla, las chicanas futboleras iban y venían sin tregua.", en: "While Uncle Carlos watched the exact doneness of the ribs, football banter flew back and forth relentlessly." },
+            { es: "Diego defendía los colores de su club con entusiasmo sereno, sabiendo que el superclásico siempre depara sorpresas.", en: "Diego defended his club's colors with calm enthusiasm, knowing the big derby always holds surprises." },
+            { es: "La llegada de la abuela con una bandeja humeante de sopa paraguaya impuso una tregua inmediata y deliciosa.", en: "Grandma's arrival with a steaming tray of sopa paraguaya imposed an immediate and delicious truce." },
+            { es: "Un gol agónico en el descuento selló el empate, desatando abrazos mezclados con bromas inevitables.", en: "A dramatic stoppage-time goal sealed the draw, sparking hugs mixed with inevitable jokes." },
+            { es: "Más allá del marcador, todos coincidían en que aquella sobremesa era el verdadero triunfo del domingo.", en: "Beyond the scoreboard, everyone agreed that after-lunch gathering was Sunday's true triumph." }
+          ],
+          C2: [
+            { es: "Ninguna liturgia doméstica encarna el alma paraguaya con tanta fidelidad como un domingo de asado y superclásico.", en: "No domestic liturgy embodies the Paraguayan soul as faithfully as a Sunday of barbecue and the big derby." },
+            { es: "Envuelto en la estela aromática de la leña, el tío Carlos oficiaba de parrillero mientras avivaba la rivalidad entre sobrinos.", en: "Wrapped in the aromatic trail of woodsmoke, Uncle Carlos officiated as grillmaster while stoking rivalry among nephews." },
+            { es: "Cada jugada peligrosa arrancaba exclamaciones corales que resonaban hasta la calle silenciosa.", en: "Every dangerous play drew choral exclamations that echoed out to the quiet street." },
+            { es: "Sin embargo, bastó el aroma inconfundible de la sopa paraguaya recién horneada para suspender cualquier antagonismo.", en: "Yet the unmistakable aroma of freshly baked sopa paraguaya was enough to suspend any antagonism." },
+            { es: "El empate postrero preservó el equilibrio afectivo del almuerzo, permitiendo que las bromas fluyeran sin rencor.", en: "The late draw preserved the emotional balance of lunch, allowing jokes to flow without rancor." },
+            { es: "Bajo la fronda generosa del mango, la ronda de tereré prolongó la tarde hasta el crepúsculo.", en: "Beneath the generous canopy of the mango tree, the tereré circle stretched the afternoon until twilight." }
+          ],
+          Native: [
+            { es: "Domingo sin asado y clásico en la tele ndaipóri ko en Paraguay.", en: "A Sunday without BBQ and the derby on TV just doesn't exist in Paraguay." },
+            { es: "El tío Carlos estaba a full con la costilla y tirando chistes de Cerro y Olimpia.", en: "Uncle Carlos was going all out with the ribs and cracking jokes about Cerro and Olimpia." },
+            { es: "Vení na Diego, ¿legalmente piko creés que tu equipo va a ganar hoy?, he'i riéndose.", en: "Come on Diego, do you honestly think your team is going to win today?, he said laughing." },
+            { es: "Tranqui nomás, tío, esperá el segundo tiempo que hoy jugamos purete hína.", en: "Just chill, uncle, wait for the second half because today we're playing awesome." },
+            { es: "Justo ahí cayó la abuela con la sopa paraguaya caliente: ¡Iporã! Nadie más discutió.", en: "Right then grandma dropped in with hot sopa paraguaya: Awesome! Nobody argued anymore." },
+            { es: "Al final fue empate y ja'u la tereré bajo el mango, cero vyrorei y pura risa.", en: "In the end it was a tie and we drank tereré under the mango tree, zero nonsense and pure laughter." }
+          ]
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       3. BUILT-IN DICTIONARY (Paraguayan Voseo, Jopara, Slang & Core Spanish)
+       ========================================================================== */
+    const DICT = {
+      // Jopara & Guaraní
+      "mba'éichapa": { en: "how are you? / hello", base: "Guaraní greeting", tag: "jopara", note: "Universal friendly Paraguayan greeting." },
+      "hína": { en: "right now / ongoing action", base: "Guaraní aspect particle", tag: "jopara", note: "Adds immediacy or ongoing feeling to a verb, very common in Paraguay." },
+      "na": { en: "please / soften command", base: "Guaraní particle", tag: "jopara", note: "Softens imperatives: 'Vení na' = 'Come on / please come'." },
+      "piko": { en: "(question emphasis) really? / on earth?", base: "Guaraní particle", tag: "jopara", note: "Inserted in questions: '¿Qué piko pasó?' (What on earth happened?)." },
+      "ko": { en: "(emphasis) indeed / you know", base: "Guaraní particle", tag: "jopara", note: "Adds friendly certainty: 'Sí ko' (Yes indeed)." },
+      "ndé": { en: "whoa! / man! / hey you!", base: "Guaraní interjection", tag: "jopara", note: "Expresses surprise or emphasis in Paraguayan speech." },
+      "kóa": { en: "this one / this thing", base: "Guaraní demonstrative", tag: "jopara", note: "'Kóa ko' = 'This right here'." },
+      "ja'u": { en: "let's eat / let's drink", base: "Guaraní verb (ha'u)", tag: "jopara", note: "Used for both eating and drinking tereré: 'Ja'u la tereré'." },
+      "ndaipóri": { en: "there is none / no way", base: "Guaraní verb", tag: "jopara", note: "Means 'there isn't any' or 'no problem'." },
+      "iporã": { en: "good / great / beautiful", base: "Guaraní adj", tag: "jopara", note: "Expresses approval: '¡Iporã!' (Great!)." },
+      "vyrorei": { en: "nonsense / triviality", base: "Guaraní noun", tag: "jopara", note: "'Nada de vyrorei' = 'No nonsense'." },
+      "he'i": { en: "he/she said", base: "Guaraní verb", tag: "jopara", note: "Used when quoting someone in Jopara storytelling." },
+      "ra'a": { en: "friend / bro (with 'che')", base: "Guaraní: che ra'a", tag: "jopara", note: "'Che ra'a' = 'My friend / buddy'." },
+      "memby": { en: "child / son / daughter", base: "Guaraní: che memby", tag: "jopara", note: "Warm maternal way to address a younger person." },
+      "tereré": { en: "cold yerba mate infusion", base: "tereré (noun)", tag: "jopara", note: "Paraguay's national drink with ice-cold water and crushed herbs." },
+      "kapi'i": { en: "kapi'i katĩ (fragrant grass herb)", base: "Guaraní herb", tag: "jopara", note: "Popular aromatic medicinal herb for tereré." },
+      "katĩ": { en: "part of kapi'i katĩ herb", base: "Guaraní herb", tag: "jopara", note: "Aromatic root/grass used in tereré." },
+      "mbarete": { en: "strong / powerful", base: "Guaraní adj", tag: "jopara", note: "Used for strong coffee, strong people, or strong winds." },
+      "nde": { en: "your (Guaraní)", base: "Guaraní poss.", tag: "jopara", note: "'La nde tereré' = 'Your tereré'." },
+
+      // Paraguayan Slang & Culture
+      "purete": { en: "awesome / cool / top-notch", base: "adj", tag: "slang", note: "Signature Paraguayan slang for awesome." },
+      "legalmente": { en: "honestly / for real", base: "adv", tag: "slang", note: "In Paraguay, means 'honestly/seriously', NOT 'legally'." },
+      "tranqui": { en: "chill / relaxed / no worries", base: "tranquilo (short)", tag: "slang", note: "Casual way to say relax or no problem." },
+      "guampa": { en: "tereré cup", base: "noun", tag: "slang", note: "Traditional cup used for drinking tereré." },
+      "bombilla": { en: "metal filter straw", base: "noun", tag: "slang", note: "Metal straw used for tereré or mate." },
+      "yuyos": { en: "medicinal herbs (for tereré)", base: "yuyo (pl.)", tag: "slang", note: "Fresh crushed herbs added to tereré water." },
+      "yuyera": { en: "female herb vendor", base: "noun", tag: "slang", note: "Traditional expert herb seller in Paraguay." },
+      "yapa": { en: "free extra / bonus", base: "noun", tag: "slang", note: "A little extra thrown in by a friendly market vendor." },
+      "yapita": { en: "little free extra", base: "yapa (dim.)", tag: "slang", note: "Diminutive of yapa." },
+      "colectivo": { en: "city bus", base: "noun", tag: "slang", note: "Standard word for public bus in Paraguay." },
+      "lomito": { en: "Paraguayan steak sandwich", base: "noun", tag: "slang", note: "Iconic late-night street food with garlic sauce." },
+      "raudal": { en: "flash street flood", base: "noun", tag: "slang", note: "Fast-flowing rainwater rushing down streets during summer storms." },
+      "bajón": { en: "bummer / letdown", base: "noun", tag: "slang", note: "'¡Qué bajón!' = 'What a bummer!'." },
+      "che": { en: "hey / buddy", base: "interjection", tag: "slang", note: "Common friendly attention-getter." },
+      "nomás": { en: "just / simply", base: "adv", tag: "slang", note: "Softens commands or statements: 'Tranqui nomás'." },
+      "chiqui": { en: "a tiny bit", base: "chiquito (short)", tag: "slang", note: "'Un chiqui' = 'a little bit'." },
+      "toque": { en: "right away (al toque)", base: "phrase", tag: "slang", note: "'Al toque' means immediately." },
+      "rajando": { en: "running off / bolting", base: "rajar", tag: "slang", note: "'Salió rajando' = 'took off running'." },
+      "birras": { en: "beers", base: "birra (pl.)", tag: "slang", note: "Colloquial word for beer." },
+      "laburo": { en: "work / job", base: "noun", tag: "slang", note: "Everyday Rioplatense/Paraguayan word for work." },
+      "depto": { en: "apartment", base: "departamento", tag: "slang", note: "Common short form of departamento." },
+      "ubi": { en: "location pin", base: "ubicación", tag: "slang", note: "Short for ubicación (WhatsApp location)." },
+      "expensas": { en: "building maintenance fees", base: "noun (pl.)", tag: "slang", note: "Monthly condo/building fees." },
+      "ande": { en: "ANDE (Paraguay's electric utility)", base: "acronym", tag: "slang", note: "People say 'pagar la ANDE' to mean paying the electric bill." },
+      "mandioca": { en: "cassava / yuca", base: "noun", tag: "slang", note: "Essential side dish at every Paraguayan asado." },
+      "sopa": { en: "sopa paraguaya (cornbread)", base: "noun", tag: "slang", note: "Savory baked cheese & onion cornbread—not a liquid soup!" },
+      "lapachos": { en: "lapacho trees", base: "lapacho (pl.)", tag: "slang", note: "Paraguay's iconic flowering national tree." },
+      "burrito": { en: "burrito herb (Aloysia polystachya)", base: "noun", tag: "slang", note: "Beloved digestive and refreshing herb for tereré." },
+      "cedrón": { en: "lemon verbena", base: "noun", tag: "slang", note: "Fragrant citrusy herb for tereré." },
+
+      // Voseo Verbs
+      "vos": { en: "you (informal singular)", base: "pronoun", tag: "voseo", note: "Replaces 'tú' in Paraguay." },
+      "sos": { en: "you are", base: "ser (vos)", tag: "voseo", note: "Vos form of 'ser' (instead of 'eres')." },
+      "querés": { en: "you want", base: "querer (vos)", tag: "voseo", note: "Vos form of 'querer'." },
+      "tenés": { en: "you have", base: "tener (vos)", tag: "voseo", note: "Vos form of 'tener'." },
+      "podés": { en: "you can", base: "poder (vos)", tag: "voseo", note: "Vos form of 'poder'." },
+      "vení": { en: "come!", base: "venir (vos cmd)", tag: "voseo", note: "Vos command of 'venir' (instead of 'ven')." },
+      "mirá": { en: "look!", base: "mirar (vos cmd)", tag: "voseo", note: "Vos command of 'mirar'." },
+      "tomá": { en: "take! / drink!", base: "tomar (vos cmd)", tag: "voseo", note: "Vos command of 'tomar'." },
+      "llevá": { en: "take! / bring!", base: "llevar (vos cmd)", tag: "voseo", note: "Vos command of 'llevar'." },
+      "llevate": { en: "take with you!", base: "llevarse (vos cmd)", tag: "voseo", note: "Vos reflexive command." },
+      "sentate": { en: "sit down!", base: "sentarse (vos cmd)", tag: "voseo", note: "Vos command (instead of 'siéntate')." },
+      "decime": { en: "tell me!", base: "decir (vos cmd)", tag: "voseo", note: "Vos command + me (instead of 'dime')." },
+      "contame": { en: "tell me!", base: "contar (vos cmd)", tag: "voseo", note: "Vos command + me (instead of 'cuéntame')." },
+      "preparame": { en: "prepare for me!", base: "preparar (vos cmd)", tag: "voseo", note: "Vos command + me." },
+      "machacame": { en: "crush for me!", base: "machacar (vos cmd)", tag: "voseo", note: "Vos command + me." },
+      "traé": { en: "bring!", base: "traer (vos cmd)", tag: "voseo", note: "Vos command of 'traer'." },
+      "traenos": { en: "bring us!", base: "traer (vos cmd)", tag: "voseo", note: "Vos command + nos." },
+      "tirame": { en: "throw me / give me!", base: "tirar (vos cmd)", tag: "voseo", note: "Casual vos command." },
+      "dame": { en: "give me!", base: "dar (vos cmd)", tag: "voseo", note: "Command + me." },
+      "probá": { en: "try! / taste!", base: "probar (vos cmd)", tag: "voseo", note: "Vos command of 'probar'." },
+      "esperá": { en: "wait!", base: "esperar (vos cmd)", tag: "voseo", note: "Vos command of 'esperar'." },
+      "pagás": { en: "you pay", base: "pagar (vos)", tag: "voseo", note: "Vos present of 'pagar'." },
+      "dejás": { en: "you leave / let", base: "dejar (vos)", tag: "voseo", note: "Vos present of 'dejar'." },
+      "confirmás": { en: "you confirm", base: "confirmar (vos)", tag: "voseo", note: "Vos present of 'confirmar'." },
+      "confirmame": { en: "confirm for me!", base: "confirmar (vos cmd)", tag: "voseo", note: "Vos command + me." },
+      "andás": { en: "you go / are doing", base: "andar (vos)", tag: "voseo", note: "'¿Cómo andás?' = 'How are you doing?'." },
+      "encontrás": { en: "you find", base: "encontrar (vos)", tag: "voseo", note: "Vos present of 'encontrar'." },
+      "creés": { en: "you believe / think", base: "creer (vos)", tag: "voseo", note: "Vos present of 'creer'." },
+      "pensás": { en: "you think", base: "pensar (vos)", tag: "voseo", note: "Vos present of 'pensar'." },
+
+      // High-frequency core Spanish words
+      "el": { en: "the (masc.)", base: "article" },
+      "la": { en: "the (fem.)", base: "article" },
+      "los": { en: "the (masc. pl.)", base: "article" },
+      "las": { en: "the (fem. pl.)", base: "article" },
+      "un": { en: "a / an", base: "article" },
+      "una": { en: "a / an (fem.)", base: "article" },
+      "de": { en: "of / from", base: "prep" },
+      "del": { en: "of the", base: "de + el" },
+      "en": { en: "in / on / at", base: "prep" },
+      "a": { en: "to / at", base: "prep" },
+      "al": { en: "to the", base: "a + el" },
+      "por": { en: "along / for / by", base: "prep" },
+      "para": { en: "for / to", base: "prep" },
+      "con": { en: "with", base: "prep" },
+      "sin": { en: "without", base: "prep" },
+      "sobre": { en: "envelope / on", base: "noun/prep" },
+      "bajo": { en: "under", base: "prep" },
+      "entre": { en: "between / among", base: "prep" },
+      "hasta": { en: "until", base: "prep" },
+      "desde": { en: "from / since", base: "prep" },
+      "y": { en: "and", base: "conj" },
+      "o": { en: "or", base: "conj" },
+      "pero": { en: "but", base: "conj" },
+      "que": { en: "that / which", base: "conj" },
+      "qué": { en: "what / how!", base: "interrogative" },
+      "si": { en: "if", base: "conj" },
+      "sí": { en: "yes", base: "adv" },
+      "no": { en: "no / not", base: "adv" },
+      "ya": { en: "already / now", base: "adv" },
+      "muy": { en: "very", base: "adv" },
+      "más": { en: "more", base: "adv" },
+      "mucho": { en: "a lot / much", base: "adv" },
+      "todo": { en: "all / everything", base: "pronoun" },
+      "todos": { en: "everyone", base: "pronoun" },
+      "hoy": { en: "today", base: "adv" },
+      "ayer": { en: "yesterday", base: "adv" },
+      "mañana": { en: "morning / tomorrow", base: "noun/adv" },
+      "sol": { en: "sun", base: "noun" },
+      "calor": { en: "heat / hot", base: "noun" },
+      "agua": { en: "water", base: "noun" },
+      "fría": { en: "cold (fem.)", base: "frío" },
+      "frío": { en: "cold", base: "adj" },
+      "hielo": { en: "ice", base: "noun" },
+      "menta": { en: "mint", base: "noun" },
+      "limón": { en: "lemon / lime", base: "noun" },
+      "río": { en: "river", base: "noun" },
+      "lluvia": { en: "rain", base: "noun" },
+      "tierra": { en: "earth / soil", base: "noun" },
+      "roja": { en: "red (fem.)", base: "rojo" },
+      "calle": { en: "street", base: "noun" },
+      "café": { en: "café / coffee", base: "noun" },
+      "azul": { en: "blue", base: "adj" },
+      "garganta": { en: "throat", base: "noun" },
+      "cabeza": { en: "head", base: "noun" },
+      "fiebre": { en: "fever", base: "noun" },
+      "aire": { en: "air / AC", base: "noun" },
+      "acondicionado": { en: "air conditioning", base: "adj" },
+      "alquiler": { en: "rent", base: "noun" },
+      "departamento": { en: "apartment", base: "noun" },
+      "asado": { en: "barbecue / BBQ", base: "noun" },
+      "domingo": { en: "Sunday", base: "noun" },
+      "partido": { en: "match / game", base: "noun" },
+      "empate": { en: "tie / draw", base: "noun" },
+      "cuaderno": { en: "notebook", base: "noun" },
+      "canciones": { en: "songs", base: "canción" },
+      "guitarra": { en: "guitar", base: "noun" },
+      "salsa": { en: "sauce", base: "noun" },
+      "ajo": { en: "garlic", base: "noun" }
+    };
+
+    /* ==========================================================================
+       4. UTILITIES & HELPERS
+       ========================================================================== */
+    function getAllTexts() {
+      return [...TEXTS, ...(state.customTexts || [])];
+    }
+
+    function getCurrentText() {
+      const all = getAllTexts();
+      return all.find(t => t.id === state.currentTextId) || all[0];
+    }
+
+    function normalizeWord(w) {
+      return String(w || '').toLowerCase().replace(/^[^a-záéíóúüñãõẽĩũỹ']+|[^a-záéíóúüñãõẽĩũỹ']+$/gi, '');
+    }
+
+    function lookupWord(rawWord) {
+      const clean = normalizeWord(rawWord);
+      if (state.vocabMap[clean]) return state.vocabMap[clean];
+      if (DICT[clean]) return { word: clean, ...DICT[clean] };
+      if (clean.endsWith('s') && DICT[clean.slice(0, -1)]) return { word: clean, ...DICT[clean.slice(0, -1)] };
+      return null; // Signals AI fallback
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openModal(id) {
+      closeBubble();
+      document.getElementById(id).classList.add('open');
+      if (id === 'modal-library') renderLibraryModal();
+      if (id === 'modal-vocab') renderVocabModal();
+      if (id === 'modal-cheatsheet') renderCheatTab('voseo');
+      if (id === 'modal-settings') syncSettingsUI();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* ==========================================================================
+       5. READER RENDERER & LEVEL SWITCHER
+       ========================================================================== */
+    let currentSentences = [];
+
+    function setLevel(lvl) {
+      stopAudio();
+      closeBubble();
+      state.level = lvl;
+      saveState();
+      renderReader();
+      showToast(`Level: ${lvl === 'Native' ? '🇵🇾 Native' : lvl}`);
+    }
+
+    function renderReader() {
+      const textObj = getCurrentText();
+      document.querySelectorAll('.level-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.level === state.level);
+      });
+
+      document.getElementById('reader-kicker').textContent =
+        `${textObj.emoji} ${textObj.type.toUpperCase()} • ${state.level === 'Native' ? '🇵🇾 NATIVE' : state.level} PARAGUAYAN SPANISH`;
+      document.getElementById('reader-type-badge').textContent =
+        textObj.type === 'dialogue' ? '💬 Dialogue' : '📖 Story';
+      document.getElementById('reader-title').textContent = textObj.title;
+      document.getElementById('reader-desc').textContent = textObj.desc;
+
+      currentSentences = textObj.levels[state.level] || Object.values(textObj.levels)[0] || [];
+
+      const proseEl = document.getElementById('reader-prose');
+      proseEl.innerHTML = currentSentences.map((s, sIdx) => {
+        const speakerHtml = s.speaker ? `<span class="speaker-badge">${s.speaker}</span>` : '';
+        const tokens = s.es.split(/(\s+)/).map(chunk => {
+          if (/^\s+$/.test(chunk)) return chunk;
+          const m = chunk.match(/^([^a-záéíóúüñãõẽĩũỹ']*)([a-záéíóúüñãõẽĩũỹ']+(?:'[a-záéíóúüñãõẽĩũỹ']+)?)([^a-záéíóúüñãõẽĩũỹ']*)$/i);
+          if (!m) return chunk;
+          const [, lead, core, trail] = m;
+          const norm = normalizeWord(core);
+          const vEntry = state.vocabMap[norm];
+          const cls = vEntry ? (vEntry.status === 'known' ? ' word-known' : ' word-saved') : '';
+          return `${lead}<span class="word-token${cls}" data-sidx="${sIdx}" data-word="${core.replace(/"/g, '&quot;')}">${core}</span>${trail}`;
+        }).join('');
+
+        return `
+          <div class="sentence-block" id="sent-${sIdx}">
+            <button class="sentence-play-btn" onclick="playFromSentence(${sIdx})" title="Play from here">▶</button>
+            <div class="sentence-body">
+              <div>${speakerHtml}${tokens}</div>
+              <div class="inline-translation">${s.en}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      proseEl.querySelectorAll('.word-token').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openWordBubble(el);
+        });
+      });
+
+      renderComprehensionCheck(textObj);
+      audioState.sentenceIdx = 0;
+      updateAudioUI();
+    }
+
+    function renderComprehensionCheck(textObj) {
+      const card = document.getElementById('comp-card');
+      const body = document.getElementById('comp-body');
+      body.classList.remove('open');
+      document.getElementById('comp-chevron').textContent = '▼';
+
+      if (!textObj.questions || textObj.questions.length === 0) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      body.innerHTML = textObj.questions.map((q, qi) => `
+        <div class="quiz-q" id="quiz-q-${qi}">
+          <div class="quiz-q-title">${qi + 1}. ${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, oi) => `
+              <button class="quiz-opt" onclick="answerComp(${qi}, ${oi}, ${q.ans}, '${q.exp.replace(/'/g, "\\'")}', this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-explain" id="quiz-exp-${qi}"></div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCompCard() {
+      const body = document.getElementById('comp-body');
+      const open = body.classList.toggle('open');
+      document.getElementById('comp-chevron').textContent = open ? '▲' : '▼';
+    }
+
+    function answerComp(qi, oi, ans, exp, btn) {
+      const wrap = document.getElementById(`quiz-q-${qi}`);
+      wrap.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      document.getElementById(`quiz-exp-${qi}`).textContent = (oi === ans ? '✓ Correct! ' : '✗ Not quite. ') + exp;
+    }
+
+    /* ==========================================================================
+       6. TAP-ANY-WORD FLOATING BUBBLE + GEMINI AUTO-FALLBACK
+       ========================================================================== */
+    let activeBubble = null;
+
+    function openWordBubble(wordEl) {
+      if (audioState.isPlaying) pauseAudio();
+
+      document.querySelectorAll('.word-token.selected-word').forEach(el => el.classList.remove('selected-word'));
+      wordEl.classList.add('selected-word');
+
+      const rawWord = wordEl.dataset.word;
+      const norm = normalizeWord(rawWord);
+      const sIdx = parseInt(wordEl.dataset.sidx, 10);
+      const sentenceObj = currentSentences[sIdx] || { es: '', en: '' };
+      let entry = lookupWord(rawWord);
+
+      const needsAiFallback = !entry;
+      if (!entry) {
+        entry = { word: norm, en: 'Translating...', base: 'Spanish word', tag: null, note: '' };
+      }
+
+      activeBubble = { rawWord, norm, entry, sentenceEs: sentenceObj.es, sentenceEn: sentenceObj.en };
+
+      document.getElementById('bubble-word').textContent = rawWord;
+      document.getElementById('bubble-trans').textContent = entry.en;
+      document.getElementById('bubble-base').textContent = entry.base ? `Form: ${entry.base}` : '';
+      document.getElementById('bubble-note').textContent = entry.note || '';
+
+      renderBubbleBadge(entry.tag);
+
+      const sentBox = document.getElementById('bubble-sentence-box');
+      sentBox.classList.remove('show');
+      sentBox.innerHTML = `<strong>Sentence:</strong> ${sentenceObj.en}`;
+
+      const aiBox = document.getElementById('bubble-ai-box');
+      aiBox.classList.remove('show');
+      aiBox.innerHTML = '';
+
+      updateBubbleButtons();
+      document.getElementById('bubble-speak-btn').onclick = () => speakSingleWord(rawWord);
+
+      positionBubble(wordEl);
+
+      // Instant Gemini fallback for words not in built-in dictionary
+      if (needsAiFallback) {
+        fetchWordFallback(rawWord, norm, sentenceObj.es);
+      }
+    }
+
+    function renderBubbleBadge(tag) {
+      const wrap = document.getElementById('bubble-badge-wrap');
+      if (tag === 'voseo') wrap.innerHTML = `<span class="py-badge voseo">🇵🇾 Voseo</span>`;
+      else if (tag === 'jopara') wrap.innerHTML = `<span class="py-badge jopara">🧉 Jopara</span>`;
+      else if (tag === 'slang') wrap.innerHTML = `<span class="py-badge slang">🇵🇾 Slang</span>`;
+      else wrap.innerHTML = '';
+    }
+
+    function positionBubble(wordEl) {
+      const bubble = document.getElementById('word-bubble');
+      const arrow = document.getElementById('bubble-arrow');
+      bubble.classList.add('visible');
+      bubble.classList.remove('pos-above', 'pos-below');
+
+      const rect = wordEl.getBoundingClientRect();
+      const bRect = bubble.getBoundingClientRect();
+      const margin = 10;
+
+      let left = rect.left + rect.width / 2 - bRect.width / 2;
+      left = Math.max(margin, Math.min(window.innerWidth - bRect.width - margin, left));
+
+      let top;
+      if (rect.top - bRect.height - 14 > 60) {
+        top = rect.top - bRect.height - 12;
+        bubble.classList.add('pos-above');
+      } else {
+        top = rect.bottom + 12;
+        bubble.classList.add('pos-below');
+      }
+
+      bubble.style.left = left + 'px';
+      bubble.style.top = top + 'px';
+      arrow.style.left = Math.max(16, Math.min(bRect.width - 28, rect.left + rect.width / 2 - left - 6)) + 'px';
+    }
+
+    function closeBubble() {
+      document.getElementById('word-bubble').classList.remove('visible');
+      document.querySelectorAll('.word-token.selected-word').forEach(el => el.classList.remove('selected-word'));
+      activeBubble = null;
+    }
+
+    function toggleBubbleSentence() {
+      document.getElementById('bubble-sentence-box').classList.toggle('show');
+    }
+
+    function updateBubbleButtons() {
+      if (!activeBubble) return;
+      const saved = state.vocabMap[activeBubble.norm];
+      const saveBtn = document.getElementById('bubble-save-btn');
+      const knownBtn = document.getElementById('bubble-known-btn');
+
+      saveBtn.textContent = (saved && saved.status === 'saved') ? '✓ Saved' : '+ Save';
+      saveBtn.className = (saved && saved.status === 'saved') ? 'btn btn-dark btn-sm' : 'btn btn-primary btn-sm';
+      knownBtn.textContent = (saved && saved.status === 'known') ? '★ Known' : '✓ Known';
+      knownBtn.className = (saved && saved.status === 'known') ? 'btn btn-dark btn-sm' : 'btn btn-sm';
+    }
+
+    function toggleWordStatus(targetStatus) {
+      if (!activeBubble) return;
+      const { norm, entry, sentenceEs } = activeBubble;
+      const existing = state.vocabMap[norm];
+
+      if (existing && existing.status === targetStatus) {
+        delete state.vocabMap[norm];
+        showToast(`Cleared "${norm}"`);
+      } else {
+        state.vocabMap[norm] = {
+          word: norm,
+          en: entry.en,
+          base: entry.base || '',
+          tag: entry.tag || '',
+          note: entry.note || '',
+          sentence: sentenceEs,
+          status: targetStatus,
+          mastery: targetStatus === 'known' ? 'known' : 'learning'
+        };
+        showToast(targetStatus === 'known' ? `Marked "${norm}" as Known ✓` : `Saved "${norm}" to Vocab ⚡`);
+      }
+
+      saveState();
+      updateBubbleButtons();
+      refreshWordUnderlines();
+    }
+
+    function refreshWordUnderlines() {
+      document.querySelectorAll('.word-token').forEach(el => {
+        const norm = normalizeWord(el.dataset.word);
+        const v = state.vocabMap[norm];
+        el.classList.toggle('word-saved', !!(v && v.status === 'saved'));
+        el.classList.toggle('word-known', !!(v && v.status === 'known'));
+      });
+    }
+
+    /* ==========================================================================
+       7. DUAL-ENGINE AUDIO SYSTEM (GEMINI AI TTS + BROWSER TTS + VISUAL PACER)
+       ========================================================================== */
+    const audioState = {
+      isPlaying: false,
+      sentenceIdx: 0,
+      voices: [],
+      htmlAudio: null,
+      aiAudioCache: new Map(), // key: text -> blobUrl
+      pacerTimer: null,
+      wordSyncRaf: null,
+      loopTimeout: null,
+      browserSupported: false
+    };
+
+    const SPEEDS = [0.7, 0.85, 1.0, 1.15];
+
+    function initBrowserVoices() {
+      const synth = window.speechSynthesis;
+      if (!synth) {
+        audioState.browserSupported = false;
+        return;
+      }
+      const all = synth.getVoices() || [];
+      const esVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      const rank = (l) => {
+        l = l.toLowerCase();
+        if (l.includes('es-py')) return 1;
+        if (l.includes('es-ar') || l.includes('es-uy')) return 2;
+        if (l.includes('es-419') || l.includes('es-mx')) return 3;
+        return 4;
+      };
+      esVoices.sort((a, b) => rank(a.lang) - rank(b.lang));
+      audioState.voices = esVoices;
+      audioState.browserSupported = esVoices.length > 0;
+
+      if (esVoices.length > 0 && !state.browserVoiceURI) {
+        state.browserVoiceURI = esVoices[0].voiceURI;
+      }
+      syncSettingsUI();
+      updateAudioUI();
+    }
+
+    if ('speechSynthesis' in window) {
+      initBrowserVoices();
+      window.speechSynthesis.onvoiceschanged = initBrowserVoices;
+    }
+
+    // PCM16 -> WAV conversion for Gemini TTS
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function pcm16ToWavBlob(pcmBytes, sampleRate = 24000) {
+      const buffer = new ArrayBuffer(44 + pcmBytes.length);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmBytes.length, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmBytes.length, true);
+      new Uint8Array(buffer, 44).set(pcmBytes);
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    async function fetchGeminiTTS(text) {
+      if (audioState.aiAudioCache.has(text)) return audioState.aiAudioCache.get(text);
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${GEMINI_API_KEY}`;
+      const payload = {
+        contents: [{
+          parts: [{ text: `Speak naturally in warm Paraguayan/Rioplatense Spanish: ${text}` }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } }
+          }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('TTS request failed');
+      const data = await res.json();
+      const part = data?.candidates?.[0]?.content?.parts?.[0];
+      const audioData = part?.inlineData?.data;
+      const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+      if (!audioData) throw new Error('No audio data');
+
+      const rateMatch = mimeType.match(/rate=(\d+)/);
+      const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+      const wavBlob = pcm16ToWavBlob(base64ToUint8(audioData), sampleRate);
+      const blobUrl = URL.createObjectURL(wavBlob);
+      audioState.aiAudioCache.set(text, blobUrl);
+      return blobUrl;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.sentence-block.active-sentence').forEach(el => el.classList.remove('active-sentence'));
+      document.querySelectorAll('.word-token.active-word').forEach(el => el.classList.remove('active-word'));
+    }
+
+    function highlightWord(sIdx, wIdx) {
+      const sentEl = document.getElementById('sent-' + sIdx);
+      if (!sentEl) return;
+      const words = sentEl.querySelectorAll('.word-token');
+      words.forEach((w, i) => w.classList.toggle('active-word', i === wIdx));
+    }
+
+    function computeWordCumulativeRatios(wordEls) {
+      const weights = wordEls.map(el => Math.max(2, el.dataset.word.length + 1));
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      return weights.map(w => {
+        const start = acc / total;
+        acc += w;
+        return { start, end: acc / total };
+      });
+    }
+
+    function handleSentenceFinished(idx) {
+      if (!audioState.isPlaying) return;
+      if (state.shadowLoop) {
+        setAudioStatus('🔁 Shadowing pause (1.5s) — repeat aloud!');
+        audioState.loopTimeout = setTimeout(() => {
+          if (audioState.isPlaying) playFromSentence(idx);
+        }, 1500);
+      } else if (idx + 1 < currentSentences.length) {
+        playFromSentence(idx + 1);
+      } else {
+        stopAudio();
+        showToast('Finished text! Try the 3-question check below ✅');
+      }
+    }
+
+    async function playFromSentence(idx) {
+      if (idx < 0 || idx >= currentSentences.length) { stopAudio(); return; }
+      stopAudioInternal();
+
+      audioState.isPlaying = true;
+      audioState.sentenceIdx = idx;
+      updateAudioUI();
+
+      clearHighlights();
+      const sentEl = document.getElementById('sent-' + idx);
+      if (sentEl) {
+        sentEl.classList.add('active-sentence');
+        sentEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      const text = currentSentences[idx].es;
+      const wordEls = sentEl ? Array.from(sentEl.querySelectorAll('.word-token')) : [];
+
+      // Engine selection with graceful fallback
+      let engine = state.audioEngine;
+      if (engine === 'browser' && !audioState.browserSupported) {
+        engine = 'ai';
+        setAudioStatus('Browser TTS blocked in preview — using AI Voice');
+      }
+
+      if (engine === 'ai') {
+        try {
+          setAudioStatus(audioState.aiAudioCache.has(text) ? '🤖 AI Voice (cached)' : '🤖 Generating Paraguayan AI Voice...');
+          const blobUrl = await fetchGeminiTTS(text);
+          if (!audioState.isPlaying || audioState.sentenceIdx !== idx) return;
+
+          const audio = new Audio(blobUrl);
+          audio.playbackRate = state.playbackRate;
+          audioState.htmlAudio = audio;
+
+          const ratios = computeWordCumulativeRatios(wordEls);
+          const tick = () => {
+            if (!audioState.isPlaying || audioState.htmlAudio !== audio) return;
+            if (audio.duration > 0) {
+              const progress = audio.currentTime / audio.duration;
+              const wIdx = Math.max(0, ratios.findIndex(r => progress < r.end));
+              highlightWord(idx, wIdx === -1 ? wordEls.length - 1 : wIdx);
+            }
+            audioState.wordSyncRaf = requestAnimationFrame(tick);
+          };
+
+          audio.onplay = () => {
+            setAudioStatus('🤖 Playing AI Voice (Gemini)');
+            audioState.wordSyncRaf = requestAnimationFrame(tick);
+          };
+          audio.onended = () => {
+            cancelAnimationFrame(audioState.wordSyncRaf);
+            handleSentenceFinished(idx);
+          };
+          audio.onerror = () => {
+            cancelAnimationFrame(audioState.wordSyncRaf);
+            runVisualPacer(idx, wordEls);
+          };
+          await audio.play();
+        } catch (err) {
+          if (!audioState.isPlaying) return;
+          setAudioStatus('⏱️ Offline fallback — Visual Pacer active');
+          runVisualPacer(idx, wordEls);
+        }
+      } else if (engine === 'browser') {
+        setAudioStatus('🗣️ Browser TTS (Self-Host Ready)');
+        const u = new SpeechSynthesisUtterance(text);
+        const v = audioState.voices.find(x => x.voiceURI === state.browserVoiceURI);
+        if (v) u.voice = v;
+        u.lang = v ? v.lang : 'es-PY';
+        u.rate = state.playbackRate;
+
+        let boundaryHit = false;
+        u.onboundary = (ev) => {
+          boundaryHit = true;
+          clearInterval(audioState.pacerTimer);
+          const ci = ev.charIndex || 0;
+          let pos = 0, matchIdx = 0;
+          wordEls.forEach((el, wi) => {
+            const p = text.indexOf(el.dataset.word, pos);
+            if (p >= 0 && p <= ci + 1) matchIdx = wi;
+            if (p >= 0) pos = p + el.dataset.word.length;
+          });
+          highlightWord(idx, matchIdx);
+        };
+        u.onend = () => {
+          clearInterval(audioState.pacerTimer);
+          handleSentenceFinished(idx);
+        };
+        window.speechSynthesis.speak(u);
+
+        // Smooth fallback highlighter if browser omits onboundary
+        if (wordEls.length > 0) {
+          highlightWord(idx, 0);
+          let fi = 0;
+          const stepMs = Math.max(150, ((text.length / (14 * state.playbackRate)) * 1000) / wordEls.length);
+          audioState.pacerTimer = setInterval(() => {
+            if (!audioState.isPlaying || boundaryHit) { clearInterval(audioState.pacerTimer); return; }
+            fi++;
+            if (fi < wordEls.length) highlightWord(idx, fi);
+          }, stepMs);
+        }
+      } else {
+        setAudioStatus(`⏱️ Visual Pacer (${Math.round(145 * state.playbackRate)} WPM)`);
+        runVisualPacer(idx, wordEls);
+      }
+    }
+
+    function runVisualPacer(idx, wordEls) {
+      if (wordEls.length === 0) { handleSentenceFinished(idx); return; }
+      let wi = 0;
+      highlightWord(idx, 0);
+      const stepMs = Math.max(160, Math.round(410 / state.playbackRate));
+      audioState.pacerTimer = setInterval(() => {
+        if (!audioState.isPlaying) { clearInterval(audioState.pacerTimer); return; }
+        wi++;
+        if (wi < wordEls.length) {
+          highlightWord(idx, wi);
+        } else {
+          clearInterval(audioState.pacerTimer);
+          handleSentenceFinished(idx);
+        }
+      }, stepMs);
+    }
+
+    async function speakSingleWord(word) {
+      if (state.audioEngine === 'browser' && audioState.browserSupported) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        const v = audioState.voices.find(x => x.voiceURI === state.browserVoiceURI);
+        if (v) u.voice = v;
+        u.lang = v ? v.lang : 'es-PY';
+        window.speechSynthesis.speak(u);
+      } else {
+        try {
+          const url = await fetchGeminiTTS(word);
+          new Audio(url).play();
+        } catch (e) { /* silent fallback */ }
+      }
+    }
+
+    function stopAudioInternal() {
+      clearTimeout(audioState.loopTimeout);
+      clearInterval(audioState.pacerTimer);
+      cancelAnimationFrame(audioState.wordSyncRaf);
+      if (audioState.htmlAudio) {
+        audioState.htmlAudio.pause();
+        audioState.htmlAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function pauseAudio() {
+      audioState.isPlaying = false;
+      stopAudioInternal();
+      updateAudioUI();
+    }
+
+    function stopAudio() {
+      pauseAudio();
+      clearHighlights();
+    }
+
+    function togglePlayPause() {
+      if (audioState.isPlaying) pauseAudio();
+      else { closeBubble(); playFromSentence(audioState.sentenceIdx); }
+    }
+
+    function prevSentence() { playFromSentence(Math.max(0, audioState.sentenceIdx - 1)); }
+    function nextSentence() { playFromSentence(Math.min(currentSentences.length - 1, audioState.sentenceIdx + 1)); }
+
+    function seekByProgressBar(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const target = Math.min(currentSentences.length - 1, Math.floor(pct * currentSentences.length));
+      playFromSentence(target);
+    }
+
+    function cycleSpeed() {
+      const idx = (SPEEDS.indexOf(state.playbackRate) + 1) % SPEEDS.length;
+      state.playbackRate = SPEEDS[idx];
+      saveState();
+      updateAudioUI();
+      if (audioState.htmlAudio) audioState.htmlAudio.playbackRate = state.playbackRate;
+      showToast(`Speed: ${state.playbackRate}x`);
+    }
+
+    function toggleShadowLoop() {
+      state.shadowLoop = !state.shadowLoop;
+      saveState();
+      updateAudioUI();
+      showToast(state.shadowLoop ? '🔁 Shadowing Loop ON (1.5s pause)' : 'Shadowing Loop OFF');
+    }
+
+    function cycleAudioEngine() {
+      const order = ['ai', 'browser', 'pacer'];
+      const next = order[(order.indexOf(state.audioEngine) + 1) % order.length];
+      setAudioEngine(next);
+    }
+
+    function setAudioEngine(eng) {
+      state.audioEngine = eng;
+      saveState();
+      updateAudioUI();
+      syncSettingsUI();
+      if (audioState.isPlaying) playFromSentence(audioState.sentenceIdx);
+    }
+
+    function setBrowserVoice(uri) {
+      state.browserVoiceURI = uri;
+      saveState();
+    }
+
+    function setAudioStatus(txt) {
+      document.getElementById('audio-status-text').textContent = txt;
+    }
+
+    function updateAudioUI() {
+      document.getElementById('btn-play-pause').textContent = audioState.isPlaying ? '⏸ Pause' : '▶ Play';
+      document.getElementById('btn-speed').textContent = state.playbackRate + 'x';
+      document.getElementById('btn-shadow-loop').classList.toggle('active', state.shadowLoop);
+
+      const engBtn = document.getElementById('btn-engine-cycle');
+      if (state.audioEngine === 'ai') engBtn.textContent = '🤖 AI Voice';
+      else if (state.audioEngine === 'browser') engBtn.textContent = '🗣️ Browser';
+      else engBtn.textContent = '⏱️ Pacer';
+
+      const total = Math.max(1, currentSentences.length);
+      const cur = Math.min(total, audioState.sentenceIdx + 1);
+      document.getElementById('sentence-counter').textContent = `${cur} / ${total}`;
+      document.getElementById('audio-progress-fill').style.width = `${(cur / total) * 100}%`;
+    }
+
+    /* ==========================================================================
+       8. GEMINI API: WORD FALLBACK, NUANCE EXPLAINER & AI TEXT CREATOR
+       ========================================================================== */
+    async function callGeminiText(payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+      let delay = 800;
+      for (let i = 0; i < 3; i++) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) return await res.json();
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+      throw new Error('Gemini API error');
+    }
+
+    async function fetchWordFallback(rawWord, norm, sentenceEs) {
+      try {
+        const res = await callGeminiText({
+          contents: [{ parts: [{ text: `Translate the Spanish/Paraguayan word "${rawWord}" in context: "${sentenceEs}". Return JSON with fields: en (concise English meaning), base (lemma/form), tag ("voseo"|"jopara"|"slang"|""), note (short 1-line note if regional).` }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                en: { type: "STRING" },
+                base: { type: "STRING" },
+                tag: { type: "STRING" },
+                note: { type: "STRING" }
+              },
+              required: ["en"]
+            }
+          }
+        });
+        const parsed = JSON.parse(res.candidates[0].content.parts[0].text);
+        DICT[norm] = { en: parsed.en, base: parsed.base || '', tag: parsed.tag || null, note: parsed.note || '' };
+        if (activeBubble && activeBubble.norm === norm) {
+          activeBubble.entry = { word: norm, ...DICT[norm] };
+          document.getElementById('bubble-trans').textContent = parsed.en;
+          document.getElementById('bubble-base').textContent = parsed.base ? `Form: ${parsed.base}` : '';
+          document.getElementById('bubble-note').textContent = parsed.note || '';
+          renderBubbleBadge(parsed.tag);
+        }
+      } catch (e) {
+        if (activeBubble && activeBubble.norm === norm) {
+          document.getElementById('bubble-trans').textContent = 'Tap "✨ Ask AI" to translate';
+        }
+      }
+    }
+
+    async function askAiNuance() {
+      if (!activeBubble) return;
+      const box = document.getElementById('bubble-ai-box');
+      box.classList.add('show');
+      box.innerHTML = '✨ Asking Gemini about Paraguayan nuance...';
+      try {
+        const res = await callGeminiText({
+          systemInstruction: { parts: [{ text: "You are a concise Paraguayan Spanish tutor. Explain context, register, voseo/Jopara roots, and 1 short example in 2-3 crisp sentences max." }] },
+          contents: [{ parts: [{ text: `Word: "${activeBubble.rawWord}"\nSentence: "${activeBubble.sentenceEs}"\nLearner level: ${state.level}` }] }]
+        });
+        const txt = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+        box.innerHTML = `<strong>✨ AI Nuance:</strong> ${txt.replace(/\n/g, '<br>')}`;
+      } catch (e) {
+        box.innerHTML = '⚠️ Could not reach AI right now.';
+      }
+    }
+
+    async function generateCustomText() {
+      const format = document.getElementById('ai-format-select').value;
+      const topic = document.getElementById('ai-topic-input').value.trim();
+      const level = document.getElementById('ai-level-select').value;
+      const status = document.getElementById('ai-create-status');
+      const btn = document.getElementById('btn-generate-ai');
+
+      if (!topic) { status.textContent = 'Please enter a topic or scenario!'; return; }
+      btn.disabled = true;
+      status.textContent = '🧉 Writing your Paraguayan Spanish text...';
+
+      try {
+        const res = await callGeminiText({
+          systemInstruction: { parts: [{ text: "You are a native Paraguayan Spanish author. Write authentic Paraguayan Spanish matching the exact CEFR/Native level requested (using natural voseo and Jopara where appropriate)." }] },
+          contents: [{ parts: [{ text: `Create a 6-line Paraguayan Spanish ${format} at level ${level} about: "${topic}". If dialogue, include short speaker names. Include English translations and 3 quick comprehension questions.` }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                emoji: { type: "STRING" },
+                lines: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      speaker: { type: "STRING" },
+                      es: { type: "STRING" },
+                      en: { type: "STRING" }
+                    },
+                    required: ["es", "en"]
+                  }
+                },
+                questions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      q: { type: "STRING" },
+                      opts: { type: "ARRAY", items: { type: "STRING" } },
+                      ans: { type: "INTEGER" },
+                      exp: { type: "STRING" }
+                    },
+                    required: ["q", "opts", "ans", "exp"]
+                  }
+                }
+              },
+              required: ["title", "lines"]
+            }
+          }
+        });
+        const data = JSON.parse(res.candidates[0].content.parts[0].text);
+        const newObj = {
+          id: 'ai_' + Date.now(),
+          type: format,
+          emoji: data.emoji || (format === 'dialogue' ? '💬' : '✨'),
+          title: data.title,
+          desc: `Custom ${level} ${format}: ${topic}`,
+          questions: data.questions || [],
+          levels: { [level]: data.lines }
+        };
+        state.customTexts.unshift(newObj);
+        state.currentTextId = newObj.id;
+        state.level = level;
+        saveState();
+        closeModal('modal-create');
+        document.getElementById('ai-topic-input').value = '';
+        status.textContent = '';
+        renderReader();
+        showToast('Custom text ready! 🧉');
+      } catch (e) {
+        status.textContent = '⚠️ Generation failed. Please try again.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ==========================================================================
+       9. LIBRARY MODAL, VOCAB SRS + CLOZE, CHEAT SHEET & SETTINGS
+       ========================================================================== */
+    let libFilter = 'all';
+    function setLibraryFilter(f, btn) {
+      libFilter = f;
+      document.querySelectorAll('#library-filter-tabs .pill-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLibraryModal();
+    }
+
+    function renderLibraryModal() {
+      const grid = document.getElementById('library-grid');
+      const items = getAllTexts().filter(t => libFilter === 'all' || t.type === libFilter);
+      grid.innerHTML = items.map(t => `
+        <div class="story-card ${t.id === state.currentTextId ? 'active-story' : ''}" onclick="selectText('${t.id}')">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:24px;">${t.emoji}</span>
+              <span class="mono-badge">${t.type === 'dialogue' ? '💬 Dialogue' : '📖 Story'}</span>
+            </div>
+            <div style="font-weight:900; font-size:15px; margin-top:6px;">${t.title}</div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">${t.desc}</div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--accent); font-weight:800;">
+            A1 → 🇵🇾 Native
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectText(id) {
+      stopAudio();
+      state.currentTextId = id;
+      saveState();
+      closeModal('modal-library');
+      renderReader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Vocab SRS & Cloze Trainer */
+    let vocabMode = 'list';
+    let srsIdx = 0;
+    let srsRevealed = false;
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      srsIdx = 0;
+      srsRevealed = false;
+      ['list', 'flash', 'cloze'].forEach(k => {
+        const el = document.getElementById('vtab-' + k);
+        if (el) el.classList.toggle('active', (k === 'flash' ? 'flashcard' : k) === mode);
+      });
+      renderVocabModal();
+    }
+
+    function renderVocabModal() {
+      const body = document.getElementById('vocab-modal-body');
+      const words = Object.values(state.vocabMap);
+      if (words.length === 0) {
+        body.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted);">
+          <div style="font-size:28px;">🧉</div>
+          <div style="font-weight:800; margin-top:6px;">No words saved yet</div>
+          <div style="font-size:13px; margin-top:3px;">Tap any word while reading and click "+ Save" or "✓ Known".</div>
+        </div>`;
+        return;
+      }
+
+      if (vocabMode === 'list') {
+        body.innerHTML = words.map(w => `
+          <div class="vocab-row">
+            <div>
+              <div style="font-weight:900; font-size:15px;">${w.word} <span class="mono-badge" style="margin-left:4px;">${w.mastery || w.status}</span></div>
+              <div style="font-size:13px; color:var(--accent); font-weight:700;">${w.en}</div>
+              ${w.sentence ? `<div style="font-size:11.5px; color:var(--text-muted); font-style:italic; margin-top:2px;">"${w.sentence}"</div>` : ''}
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-sm" onclick="speakSingleWord('${w.word.replace(/'/g, "\\'")}')">🔊</button>
+              <button class="btn btn-sm" onclick="removeVocab('${w.word.replace(/'/g, "\\'")}')">✕</button>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const card = words[srsIdx % words.length];
+      let promptHtml = `<div style="font-size:28px; font-weight:900;">${card.word}</div>`;
+      if (vocabMode === 'cloze' && card.sentence) {
+        const re = new RegExp(`(${card.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i');
+        const clozeText = card.sentence.replace(re, '_______');
+        promptHtml = `<div style="font-size:18px; font-family:var(--font-reader); line-height:1.5;">"${clozeText}"</div>
+                      <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Hint: ${card.en}</div>`;
+      }
+
+      body.innerHTML = `
+        <div class="srs-card" onclick="srsRevealed=true; renderVocabModal();">
+          <div class="mono-badge" style="margin-bottom:12px;">${vocabMode.toUpperCase()} • ${(srsIdx % words.length) + 1} / ${words.length} • ${card.mastery || 'learning'}</div>
+          ${promptHtml}
+          <div style="margin-top:10px;">
+            <button class="btn btn-sm" onclick="event.stopPropagation(); speakSingleWord('${card.word.replace(/'/g, "\\'")}')">🔊 Listen</button>
+          </div>
+          ${srsRevealed ? `
+            <div style="margin-top:16px; padding-top:14px; border-top:1.5px dashed var(--border);">
+              <div style="font-size:20px; font-weight:900; color:var(--accent);">${card.word} — ${card.en}</div>
+              ${card.note ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">${card.note}</div>` : ''}
+              <div style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
+                <button class="btn btn-sm" onclick="event.stopPropagation(); rateSrs('${card.word.replace(/'/g, "\\'")}', 'learning')">🔁 Again</button>
+                <button class="btn btn-sm" onclick="event.stopPropagation(); rateSrs('${card.word.replace(/'/g, "\\'")}', 'familiar')">👍 Good</button>
+                <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); rateSrs('${card.word.replace(/'/g, "\\'")}', 'known')">⚡ Easy</button>
+              </div>
+            </div>
+          ` : `<div style="font-size:12px; color:var(--text-muted); margin-top:14px;">Tap card to reveal</div>`}
+        </div>
+      `;
+    }
+
+    function rateSrs(word, mastery) {
+      if (state.vocabMap[word]) {
+        state.vocabMap[word].mastery = mastery;
+        state.vocabMap[word].status = mastery === 'known' ? 'known' : 'saved';
+        saveState();
+        refreshWordUnderlines();
+      }
+      srsIdx++;
+      srsRevealed = false;
+      renderVocabModal();
+    }
+
+    function removeVocab(word) {
+      delete state.vocabMap[word];
+      saveState();
+      refreshWordUnderlines();
+      renderVocabModal();
+    }
+
+    function exportVocabCSV() {
+      const words = Object.values(state.vocabMap);
+      if (words.length === 0) { showToast('No words to export.'); return; }
+      const rows = [['Spanish', 'English', 'Tag', 'Mastery', 'Context']];
+      words.forEach(w => rows.push([w.word, w.en, w.tag || '', w.mastery || '', w.sentence || ''].map(v => `"${String(v).replace(/"/g, '""')}"`)));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'terere-read-anki.csv';
+      a.click();
+      showToast('Exported Anki CSV! ⬇️');
+    }
+
+    /* Paraguayan Cheat Sheet Tabs */
+    function renderCheatTab(tab, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const el = document.getElementById('cheatsheet-body');
+      if (tab === 'voseo') {
+        el.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">In Paraguay, <b>vos</b> replaces <i>tú</i> everywhere. Stress the final syllable: <b>-ás, -és, -ís</b>.</p>
+          <table class="cheat-table">
+            <thead><tr><th>Verb</th><th>Standard (tú)</th><th>Paraguayan (vos)</th><th>Command (vos)</th></tr></thead>
+            <tbody>
+              <tr><td>ser</td><td>eres</td><td><b>sos</b></td><td>sé</td></tr>
+              <tr><td>querer</td><td>quieres</td><td><b>querés</b></td><td>queré</td></tr>
+              <tr><td>tener</td><td>tienes</td><td><b>tenés</b></td><td>tené</td></tr>
+              <tr><td>venir</td><td>vienes</td><td><b>venís</b></td><td><b>vení</b></td></tr>
+              <tr><td>mirar</td><td>miras</td><td><b>mirás</b></td><td><b>mirá</b></td></tr>
+              <tr><td>tomar</td><td>tomas</td><td><b>tomás</b></td><td><b>tomá</b></td></tr>
+            </tbody>
+          </table>`;
+      } else if (tab === 'jopara') {
+        el.innerHTML = `<table class="cheat-table">
+            <thead><tr><th>Particle</th><th>Meaning / Function</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><b>hína</b></td><td>Ongoing / right now</td><td>"Hace calor hína"</td></tr>
+              <tr><td><b>na</b></td><td>Softens command (please)</td><td>"Vení na un rato"</td></tr>
+              <tr><td><b>piko / pa</b></td><td>Question emphasis</td><td>"¿Qué piko pasó?"</td></tr>
+              <tr><td><b>ko</b></td><td>Friendly emphasis / certainty</td><td>"Sí ko, tranqui"</td></tr>
+              <tr><td><b>katu</b></td><td>Well then / indeed</td><td>"Vamos katu"</td></tr>
+            </tbody>
+          </table>`;
+      } else if (tab === 'slang') {
+        el.innerHTML = `<table class="cheat-table">
+            <thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><b>Purete</b></td><td>Awesome / cool</td><td>"¡Qué purete!"</td></tr>
+              <tr><td><b>Legalmente</b></td><td>Honestly / for real</td><td>"Legalmente hace calor"</td></tr>
+              <tr><td><b>Tranqui</b></td><td>Chill / no worries</td><td>"Tranqui nomás"</td></tr>
+              <tr><td><b>Bajón</b></td><td>Bummer</td><td>"¡Qué bajón!"</td></tr>
+              <tr><td><b>Al toque</b></td><td>Right away</td><td>"Salgo al toque"</td></tr>
+              <tr><td><b>Vyrorei</b></td><td>Nonsense</td><td>"Nada de vyrorei"</td></tr>
+            </tbody>
+          </table>`;
+      } else {
+        el.innerHTML = `<ul style="padding-left:18px; font-size:13.5px; line-height:1.65;">
+            <li><b>LL / Y:</b> Pronounced softly (unlike the strong Argentine "sh"), closer to an English "j" or soft "y".</li>
+            <li><b>Final S:</b> Often softly aspirated (like a light "h"): <i>"vos sabés"</i> sounds like <i>"voh sabéh"</i>.</li>
+            <li><b>Paraguayan R:</b> Slightly retroflex (curved tongue, almost like an American English "r") before consonants or at word ends.</li>
+            <li><b>Guaraní glottal stop ('):</b> Brief pause in words like <i>mba'éichapa</i> or <i>ja'u</i>.</li>
+          </ul>`;
+      }
+    }
+
+    /* Display & Settings */
+    function setTheme(t) {
+      state.theme = t;
+      document.body.classList.remove('theme-sepia', 'theme-dark');
+      if (t === 'sepia') document.body.classList.add('theme-sepia');
+      if (t === 'dark') document.body.classList.add('theme-dark');
+      saveState();
+    }
+
+    function changeFontSize(delta) {
+      state.readerSize = Math.min(28, Math.max(15, state.readerSize + delta));
+      document.documentElement.style.setProperty('--reader-size', state.readerSize + 'px');
+      document.getElementById('set-font-val').textContent = state.readerSize;
+      saveState();
+    }
+
+    function toggleUnderlines() {
+      state.showUnderlines = !state.showUnderlines;
+      document.body.classList.toggle('show-underlines', state.showUnderlines);
+      syncSettingsUI();
+      saveState();
+    }
+
+    function toggleInlineTrans() {
+      state.showInlineTrans = !state.showInlineTrans;
+      document.body.classList.toggle('show-inline-trans', state.showInlineTrans);
+      document.getElementById('btn-toggle-trans').textContent = state.showInlineTrans ? '🌐 EN: On' : '🌐 EN: Off';
+      saveState();
+    }
+
+    function syncSettingsUI() {
+      document.getElementById('set-font-val').textContent = state.readerSize;
+      document.getElementById('btn-set-underlines').textContent = state.showUnderlines ? 'On' : 'Off';
+      document.getElementById('settings-engine-select').value = state.audioEngine;
+      const vsel = document.getElementById('settings-voice-select');
+      if (audioState.voices.length === 0) {
+        vsel.innerHTML = `<option value="">None detected (use AI Voice)</option>`;
+      } else {
+        vsel.innerHTML = audioState.voices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+        vsel.value = state.browserVoiceURI;
+      }
+    }
+
+    function updateTopStats() {
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-words').textContent = Object.keys(state.vocabMap).length;
+    }
+
+    /* ==========================================================================
+       10. GLOBAL EVENTS & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    document.addEventListener('click', (e) => {
+      const bubble = document.getElementById('word-bubble');
+      if (bubble.classList.contains('visible') && !bubble.contains(e.target) && !e.target.classList.contains('word-token')) {
+        closeBubble();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'Escape') {
+        closeBubble();
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key === 'ArrowLeft') {
+        prevSentence();
+      } else if (e.key === 'ArrowRight') {
+        nextSentence();
+      } else if (e.key.toLowerCase() === 'r') {
+        playFromSentence(audioState.sentenceIdx);
+      } else if (e.key.toLowerCase() === 't') {
+        toggleInlineTrans();
+      }
+    });
+
+    window.onload = function () {
+      loadState();
+      setTheme(state.theme);
+      document.documentElement.style.setProperty('--reader-size', state.readerSize + 'px');
+      document.body.classList.toggle('show-underlines', state.showUnderlines);
+      document.body.classList.toggle('show-inline-trans', state.showInlineTrans);
+      document.getElementById('btn-toggle-trans').textContent = state.showInlineTrans ? '🌐 EN: On' : '🌐 EN: Off';
+      updateTopStats();
+      renderReader();
+    };
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
+  </script>
+</body>
+</html>
+```
